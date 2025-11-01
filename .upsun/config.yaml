@@ -2,11 +2,9 @@ applications:
     app:
         type: 'nodejs:24'
 
-        build:
-            flavor: none
-
         hooks:
-            build: npm run build
+            build: |
+                npm run build
 
         web:
             commands:
