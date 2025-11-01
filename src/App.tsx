@@ -22,6 +22,7 @@ import Board from "./components/Board"
 import Keyboard from "./components/Keyboard"
 import GameOver from "./components/GameOver"
 import Statistics from "./components/Statistics"
+import strings from "./strings"
 
 export interface IWordleGameContext {
   board: string[][]
@@ -62,7 +63,7 @@ function App() {
     guessedWord: false,
   })
 
-  const [correctWord, setCorrectWord] = useState("WOORD") // Default Afrikaans word
+  const [correctWord, setCorrectWord] = useState(strings.defaultWord)
   const [, setDateMonitoringId] = useState<number | null>(null)
   const [newWordNotification, setNewWordNotification] = useState<{
     show: boolean
@@ -76,6 +77,8 @@ function App() {
     isError: boolean
     canRetry: boolean
   }>({ show: false, message: "", isError: false, canRetry: false })
+  
+
 
   // Initialize Afrikaans word system and daily word selection
   useEffect(() => {
@@ -85,53 +88,47 @@ function App() {
       try {
         // Set up error notification callback for word bank
         wordBankManager.setErrorNotificationCallback((message: string, isError: boolean) => {
+          // Only show error notifications, never success notifications
+          if (!isError) {
+            return
+          }
+          
           setWordBankNotification({
             show: true,
             message,
             isError,
             canRetry: isError && wordBankManager.isUsingFallback()
           })
-          
-          // Auto-hide non-error notifications after 5 seconds
-          if (!isError) {
-            setTimeout(() => {
-              setWordBankNotification(prev => ({ ...prev, show: false }))
-            }, 5000)
-          }
         })
         
         // Set up error notification callback for daily word selector
         dailyWordSelector.setErrorNotificationCallback((message: string, isError: boolean) => {
+          // Only show error notifications, never success notifications
+          if (!isError) {
+            return
+          }
+          
           setWordBankNotification({
             show: true,
             message,
             isError,
             canRetry: false // Date calculation errors don't have manual retry
           })
-          
-          // Auto-hide non-error notifications after 5 seconds
-          if (!isError) {
-            setTimeout(() => {
-              setWordBankNotification(prev => ({ ...prev, show: false }))
-            }, 5000)
-          }
         })
         
         // Set up error notification callback for game state manager
         GameStateManager.setErrorNotificationCallback((message: string, isError: boolean) => {
+          // Only show error notifications, never success notifications
+          if (!isError) {
+            return
+          }
+          
           setWordBankNotification({
             show: true,
             message,
             isError,
             canRetry: false // Storage errors don't have manual retry
           })
-          
-          // Auto-hide non-error notifications after 5 seconds
-          if (!isError) {
-            setTimeout(() => {
-              setWordBankNotification(prev => ({ ...prev, show: false }))
-            }, 5000)
-          }
         })
         
         // Load the Afrikaans word bank for validation
@@ -165,10 +162,13 @@ function App() {
         })
         setDateMonitoringId(monitoringId)
         
+
+        
       } catch (error) {
-        console.error('Error initializing game:', error)
+        console.error(strings.errors.initializingGame, error)
         // Fallback to default word if initialization fails
-        setCorrectWord("WOORD")
+        setCorrectWord(strings.defaultWord)
+
       }
     }
     
@@ -235,7 +235,7 @@ function App() {
       // Show notification about new daily word
       setNewWordNotification({
         show: true,
-        message: `New daily word available! Today's word is ready.`,
+        message: strings.newDailyWordAvailable,
         newWord: newWord
       })
       
@@ -250,7 +250,7 @@ function App() {
       setLetterStatus(newGameState.letterStatus)
       setGameOver({ gameOver: newGameState.gameOver, guessedWord: newGameState.won })
       
-      console.log('Game reset for new daily word:', newWord)
+      // Game reset for new daily word
       
       // Auto-hide notification after 5 seconds
       setTimeout(() => {
@@ -263,7 +263,7 @@ function App() {
       // Show error notification
       setNewWordNotification({
         show: true,
-        message: "Error loading new daily word. Please refresh the page.",
+        message: strings.errorLoadingNewWord,
         newWord: ""
       })
       
@@ -303,11 +303,13 @@ function App() {
       setLetterStatus(newGameState.letterStatus)
       setGameOver({ gameOver: newGameState.gameOver, guessedWord: newGameState.won })
       
+      // Success - no notification needed
+      
     } catch (error) {
       console.error('Manual retry failed:', error)
       setWordBankNotification({
         show: true,
-        message: "Retry failed. Please check your internet connection and try again.",
+        message: strings.wordBankRetryFailed,
         isError: true,
         canRetry: true
       })
@@ -334,7 +336,7 @@ function App() {
     if (currAttempt.letterPos !== 5) return
 
     let currWord = board[currAttempt.attempt].join("").toUpperCase()
-    if (!wordBankManager.isValidWord(currWord)) return alert("Word not found")
+    if (!wordBankManager.isValidWord(currWord)) return alert(strings.wordNotFound)
 
     // compute the status of the letters
     const newBoardStatus = [...boardStatus]
@@ -414,13 +416,13 @@ function App() {
     <div className="App">
       <nav>
         <div className="nav-content">
-          <h1>Wortel 🥕</h1>
+          <h1>{strings.appTitle}</h1>
           <button 
             className="nav-stats-button"
             onClick={handleShowStatistics}
-            aria-label="View statistics"
+            aria-label={strings.a11y.viewStatistics}
           >
-            📊
+            {strings.viewStatistics}
           </button>
         </div>
       </nav>
@@ -433,9 +435,9 @@ function App() {
             <button 
               className="notification-dismiss" 
               onClick={dismissNotification}
-              aria-label="Dismiss notification"
+              aria-label={strings.a11y.dismissNotification}
             >
-              ×
+              {strings.dismissNotification}
             </button>
           </div>
         </div>
@@ -451,17 +453,17 @@ function App() {
                 <button 
                   className="notification-retry" 
                   onClick={retryWordBankLoad}
-                  aria-label="Retry loading word bank"
+                  aria-label={strings.a11y.retryLoadingWordBank}
                 >
-                  Retry
+                  {strings.retry}
                 </button>
               )}
               <button 
                 className="notification-dismiss" 
                 onClick={dismissWordBankNotification}
-                aria-label="Dismiss notification"
+                aria-label={strings.a11y.dismissNotification}
               >
-                ×
+                {strings.dismissNotification}
               </button>
             </div>
           </div>

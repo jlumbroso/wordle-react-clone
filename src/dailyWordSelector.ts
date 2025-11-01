@@ -115,7 +115,7 @@ export class DailyWordSelector implements IDailyWordSelector {
       }
       
       this.usingFallbackDate = true
-      console.log('Using fallback local date:', fallbackDate)
+      // Using fallback local date
       return fallbackDate
       
     } catch (fallbackError) {
@@ -143,7 +143,7 @@ export class DailyWordSelector implements IDailyWordSelector {
         }
         
         this.usingFallbackDate = true
-        console.log('Using UTC date as final fallback:', utcDate)
+        // Using UTC date as final fallback
         return utcDate
         
       } catch (utcError) {
@@ -160,7 +160,7 @@ export class DailyWordSelector implements IDailyWordSelector {
         }
         
         this.usingFallbackDate = true
-        console.error('Using emergency fallback date:', emergencyDate)
+        // Using emergency fallback date
         return emergencyDate
       }
     }
@@ -240,7 +240,7 @@ export class DailyWordSelector implements IDailyWordSelector {
       
       // Additional bounds checking
       if (!Number.isFinite(index) || index < 0 || index >= wordCount) {
-        console.warn(`Calculated index ${index} out of bounds (wordCount: ${wordCount}), using fallback`)
+        // Index out of bounds, using fallback
         return 0 // Fallback to first word
       }
       
@@ -258,7 +258,7 @@ export class DailyWordSelector implements IDailyWordSelector {
         const wordCount = wordBankManager.getWordCount()
         if (wordCount > 0) {
           const fallbackIndex = Math.abs(fallbackHash) % wordCount
-          console.log(`Using fallback word index calculation: ${fallbackIndex}`)
+          // Using fallback word index calculation
           return fallbackIndex
         }
       } catch (fallbackError) {
@@ -266,7 +266,7 @@ export class DailyWordSelector implements IDailyWordSelector {
       }
       
       // Final fallback: return 0 (first word)
-      console.warn('Using emergency fallback word index: 0')
+      // Using emergency fallback word index
       return 0
     }
   }
@@ -314,7 +314,7 @@ export class DailyWordSelector implements IDailyWordSelector {
         this.currentWord = word
         this.cachedWordIndex = wordIndex
         
-        console.log(`Daily word for ${todayDate}: ${word} (index: ${wordIndex})`)
+        // Daily word selected for today
         
         // Notify listeners if date actually changed (not just first load)
         if (dateHasChanged && previousDate) {
@@ -405,7 +405,7 @@ export class DailyWordSelector implements IDailyWordSelector {
       }
     }, 60000) // Check every minute
 
-    console.log('Started daily word date change monitoring')
+    // Started daily word date change monitoring
     return intervalId
   }
 
@@ -415,7 +415,7 @@ export class DailyWordSelector implements IDailyWordSelector {
    */
   stopDateChangeMonitoring(intervalId: number): void {
     window.clearInterval(intervalId)
-    console.log('Stopped daily word date change monitoring')
+    // Stopped daily word date change monitoring
   }
 }
 

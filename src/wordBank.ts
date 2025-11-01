@@ -3,6 +3,8 @@
  * Handles loading, processing, and accessing the Afrikaans word list from woorde.txt
  */
 
+import strings from './strings'
+
 export interface IWordBankManager {
   loadWordBank(): Promise<Set<string>>
   getWordByIndex(index: number): string
@@ -37,20 +39,30 @@ export class WordBankManager implements IWordBankManager {
    * @returns string[] - Array of fallback Afrikaans words
    */
   private getFallbackWordList(): string[] {
+    // Extended fallback list with more 5-letter Afrikaans words
     return [
-      'WOORD', 'SPEEL', 'TEKEN', 'BRIEF', 'GROEN', 'WATER', 'HUIS', 'BOEK',
-      'TAFEL', 'STOEL', 'DEUR', 'VENSTER', 'KAMER', 'TUIN', 'BOOM', 'BLOM',
-      'GRAS', 'LIEF', 'MOOI', 'GROOT', 'KLEIN', 'NUWE', 'OUD', 'GOED',
-      'SLEG', 'WARM', 'KOUD', 'HARD', 'SAG', 'VINNIG', 'STADIG', 'HOOG',
-      'LAAG', 'LANG', 'KORT', 'BREED', 'SMAL', 'DIEP', 'VLAK', 'SWAAR',
-      'LIG', 'STERK', 'SWAK', 'RYK', 'ARM', 'JONK', 'ANDER', 'SELF',
-      'ALMAL', 'PARTY', 'BAIE', 'MIN', 'MEER', 'MEES', 'EERSTE', 'LAASTE',
-      'VOLGENDE', 'VORIGE', 'HIER', 'DAAR', 'WAAR', 'WANNEER', 'HOEKOM', 'HOE',
-      'WAT', 'WIE', 'WATTER', 'WELKE', 'MENS', 'VROU', 'MAN', 'KIND',
-      'SEUN', 'DOGTER', 'VADER', 'MOEDER', 'BROER', 'SUSTER', 'FAMILIE', 'VRIEND',
-      'WERK', 'SKOOL', 'HUIS', 'STAD', 'LAND', 'WÊRELD', 'LEWE', 'DOOD',
-      'GEBOORTE', 'LIEFDE', 'HAAT', 'VREDE', 'OORLOG', 'GELUK', 'HARTSEER', 'VREES',
-      'HOOP', 'DROOM', 'WAARHEID', 'LEUEN', 'REG', 'VERKEERD', 'GOED', 'SLEG'
+      'WOORD', 'SPEEL', 'TEKEN', 'BRIEF', 'GROEN', 'WATER', 'HUIS', 'BOEKE',
+      'TAFEL', 'STOEL', 'DEURE', 'KAMER', 'TUINE', 'BLARE', 'GRASE', 'LIEFS',
+      'MOOIS', 'GROOT', 'KLEIN', 'GOEDS', 'WARMS', 'KOUD', 'HARDS', 'VINNIG',
+      'HOOGS', 'LANGS', 'KORTS', 'BREED', 'DIEPS', 'SWAAR', 'STERK', 'SWAKS',
+      'ANDER', 'ALMAL', 'PARTY', 'BAIES', 'MEERS', 'EERSTE', 'LAASTE', 'VOLGENDE',
+      'VORIGE', 'WARES', 'MENSE', 'VROUENS', 'KINDE', 'SEUNS', 'VADERS', 'MOEDERS',
+      'BROERS', 'SUSTERS', 'VRIENDE', 'WERKE', 'SKOLE', 'STEDE', 'LANDE', 'LEWES',
+      'LIEFDE', 'VREDE', 'GELUK', 'VREES', 'HOPES', 'DROME', 'REGTE', 'AANDE',
+      'AANRY', 'AARDE', 'ADRES', 'AFDEK', 'AFGEE', 'AFLEI', 'AFLOS', 'AFRUK',
+      'AFSAK', 'AFSET', 'AFSNY', 'AFTEL', 'AFVAL', 'AFVEE', 'AFVRA', 'AGENT',
+      'AGTER', 'AKSIE', 'ALARM', 'ALBEI', 'ALBUM', 'ALDUS', 'ALLES', 'ALTYD',
+      'AMPER', 'ANGEL', 'APART', 'APIES', 'APPEL', 'ARMES', 'ARTSE', 'ASEMS',
+      'ASOOK', 'ASPEK', 'ATLAS', 'BAARD', 'BABAS', 'BAKKE', 'BASIS', 'BEDEK',
+      'BEDEL', 'BEDRA', 'BEELD', 'BEGIN', 'BEHOU', 'BEKAF', 'BEKEN', 'BEKOM',
+      'BEKYK', 'BELAS', 'BELET', 'BELIG', 'BEMAN', 'BENDE', 'BENUT', 'BEOOG',
+      'BEREI', 'BERGE', 'BERIG', 'BESEF', 'BESEM', 'BESET', 'BESIG', 'BESIT',
+      'BESTE', 'BETER', 'BETIG', 'BETON', 'BEURS', 'BEURT', 'BEVAT', 'BEVEL',
+      'BEWUS', 'BEWYS', 'BINNE', 'BISAR', 'BLAAI', 'BLAAR', 'BLAAS', 'BLANK',
+      'BLASE', 'BLEEK', 'BLEIK', 'BLIND', 'BLINK', 'BLITS', 'BLOED', 'BLOEI',
+      'BLOOT', 'BLOTE', 'BOAAN', 'BOERE', 'BOETE', 'BOLLE', 'BOMME', 'BOORD',
+      'BORDE', 'BORGE', 'BRAND', 'BREED', 'BREEK', 'BREIN', 'BREUK', 'BRING',
+      'BROEI', 'BROEK', 'BROER', 'BRONS', 'BROOD', 'BRUID', 'BRUIN', 'BRUTO'
     ].filter(word => word.length === 5) // Ensure only 5-letter words
   }
 
@@ -81,41 +93,109 @@ export class WordBankManager implements IWordBankManager {
         `${process.env.PUBLIC_URL}/woorde.txt`,
         '/wordle-react-clone/woorde.txt'
       ]
-      
+
       let response: Response | null = null
       let lastError: Error | null = null
-      
+
+      let validText: string | null = null
+
       for (const path of possiblePaths) {
         try {
-          response = await fetch(path)
-          if (response.ok) {
-            console.log(`Successfully loaded word bank from: ${path}`)
+          const testResponse = await fetch(path)
+          if (testResponse.ok) {
+            const text = await testResponse.text()
+
+            // Check if we actually got a text file, not HTML
+            if (text.trim().startsWith('<!DOCTYPE html>') || text.trim().startsWith('<html')) {
+              // Got HTML instead of text file, trying next path
+              continue
+            }
+
+            // If we got here, we have valid text content
+            // Successfully loaded word bank
+            validText = text
+            response = testResponse
             break
           } else {
-            console.warn(`Failed to load from ${path}: ${response.status} ${response.statusText}`)
+            // Failed to load from this path, trying next
           }
         } catch (error) {
-          console.warn(`Error fetching from ${path}:`, error)
+          // Error fetching from this path, trying next
           lastError = error as Error
         }
       }
-      
-      if (!response || !response.ok) {
-        throw lastError || new Error(`Failed to load word bank from any path. Last status: ${response?.status}`)
+
+      if (!validText) {
+        // All fetch attempts failed, trying embedded word list
+
+        // Try using an embedded subset of words as immediate fallback
+        const embeddedWords = [
+          'AANDE', 'AANRY', 'AARDE', 'ADRES', 'AFDEK', 'AGENT', 'AGTER', 'AKSIE',
+          'ALARM', 'ALBEI', 'ALBUM', 'ALDUS', 'ALLES', 'ALMAL', 'ALTYD', 'AMPER',
+          'ANDER', 'ANGEL', 'APART', 'APIES', 'APPEL', 'ARMES', 'ARTSE', 'ASEMS',
+          'ASOOK', 'ASPEK', 'ATLAS', 'BAARD', 'BABAS', 'BAKKE', 'BASIS', 'BEDEK',
+          'BEDEL', 'BEDRA', 'BEELD', 'BEGIN', 'BEHOU', 'BEKAF', 'BEKEN', 'BEKOM',
+          'BEKYK', 'BELAS', 'BELET', 'BELIG', 'BEMAN', 'BENDE', 'BENUT', 'BEOOG',
+          'BEREI', 'BERGE', 'BERIG', 'BESEF', 'BESEM', 'BESET', 'BESIG', 'BESIT',
+          'BESTE', 'BETER', 'BETIG', 'BETON', 'BEURS', 'BEURT', 'BEVAT', 'BEVEL',
+          'BEWUS', 'BEWYS', 'BINNE', 'BISAR', 'BLAAI', 'BLAAR', 'BLAAS', 'BLANK',
+          'BLARE', 'BLASE', 'BLEEK', 'BLEIK', 'BLIND', 'BLINK', 'BLITS', 'BLOED',
+          'BLOEI', 'BLOOT', 'BLOTE', 'BOAAN', 'BOEKE', 'BOERE', 'BOETE', 'BOLLE',
+          'BOMME', 'BOORD', 'BORDE', 'BORGE', 'BRAND', 'BREED', 'BREEK', 'BREIN',
+          'BREUK', 'BRIEF', 'BRING', 'BROEI', 'BROEK', 'BROER', 'BRONS', 'BROOD',
+          'BRUID', 'BRUIN', 'BRUTO', 'BUISE', 'BUITE', 'BULLE', 'BULTE', 'BUURT',
+          'BYDRA', 'BYEEN', 'BYHOU', 'CHAOS', 'DADER', 'DAMES', 'DANIG', 'DAREM',
+          'DASSE', 'DATUM', 'DEBAT', 'DECOR', 'DEELS', 'DEKEN', 'DENKE', 'DERDE',
+          'DEURE', 'DIEET', 'DIENS', 'DIERE', 'DIGBY', 'DINGE', 'DIREK', 'DOEKE',
+          'DOELE', 'DOKKE', 'DONSE', 'DOOIE', 'DOPPE', 'DORPE', 'DOSIS', 'DOSYN',
+          'DOWWE', 'DRAAD', 'DRAAI', 'DRAER', 'DRAMA', 'DRANG', 'DRANK', 'DREIG',
+          'DRING', 'DRINK', 'DROME', 'DRONK', 'DROOG', 'DROOM', 'DRUIP', 'DRYWE'
+        ]
+
+        this.wordSet = new Set(embeddedWords)
+        this.wordArray = embeddedWords
+        this.isLoaded = true
+        this.usingFallback = true
+
+        // Using embedded word list as fallback
+
+        if (this.errorNotificationCallback) {
+          this.errorNotificationCallback(
+            strings.wordBankUsingEmbedded(embeddedWords.length),
+            true
+          )
+        }
+
+        return this.wordSet
       }
-      
-      const text = await response.text()
-      if (!text || text.trim().length === 0) {
+
+      if (!validText || validText.trim().length === 0) {
         throw new Error('Word bank file is empty')
       }
 
-      const words = text
-        .split('\n')
-        .map(word => word.trim().toUpperCase())
-        .filter(word => word.length === 5) // Only 5-letter words for Wordle
-        .filter(word => word.length > 0) // Remove empty lines
-        .filter(word => /^[A-Z]+$/.test(word)) // Only alphabetic characters
-      
+      const text = validText
+
+      const lines = text.split('\n')
+      const trimmedWords = lines.map(word => word.trim())
+      const uppercaseWords = trimmedWords.map(word => word.toUpperCase())
+      const fiveLetterWords = uppercaseWords.filter(word => word.length === 5)
+      const nonEmptyWords = fiveLetterWords.filter(word => word.length > 0)
+
+      // More permissive filtering - allow common Afrikaans characters
+      const alphabeticWords = nonEmptyWords.filter(word => /^[A-ZÀ-ÿ]+$/.test(word))
+
+      let words = alphabeticWords
+
+      // If no words pass the strict filter, try a more lenient approach
+      if (words.length === 0) {
+        words = fiveLetterWords.filter(word => word.trim().length === 5 && /^[a-zA-ZÀ-ÿ]+$/.test(word))
+      }
+
+      // If still no words, try the most basic filter
+      if (words.length === 0) {
+        words = fiveLetterWords.filter(word => word.trim().length === 5)
+      }
+
       if (words.length === 0) {
         throw new Error('No valid 5-letter words found in word bank file')
       }
@@ -124,51 +204,51 @@ export class WordBankManager implements IWordBankManager {
       this.wordArray = Array.from(this.wordSet)
       this.isLoaded = true
       this.usingFallback = false
-      
-      console.log(`Successfully loaded ${this.wordArray.length} Afrikaans words`)
-      
+
+      // Successfully loaded Afrikaans words
+
       // Notify success if we had previous failures
       if (this.loadAttempts > 1 && this.errorNotificationCallback) {
         this.errorNotificationCallback(
-          `Word bank loaded successfully with ${this.wordArray.length} words!`, 
+          strings.wordBankLoadSuccess(this.wordArray.length),
           false
         )
       }
-      
+
       return this.wordSet
     } catch (error) {
       console.error(`Word bank load attempt ${this.loadAttempts} failed:`, error)
-      
+
       // If we haven't exceeded max retries, try again
       if (this.loadAttempts < this.maxRetries) {
         if (this.errorNotificationCallback) {
           this.errorNotificationCallback(
-            `Failed to load word bank (attempt ${this.loadAttempts}/${this.maxRetries}). Retrying...`, 
+            strings.wordBankLoadFailed(this.loadAttempts, this.maxRetries),
             true
           )
         }
-        
+
         // Wait before retrying
         await new Promise(resolve => setTimeout(resolve, this.retryDelay))
         return this.loadWordBankWithRetry()
       }
-      
+
       // All retries exhausted, use fallback
-      console.warn('All word bank load attempts failed, using fallback word list')
-      
+      // All word bank load attempts failed, using fallback
+
       const fallbackWords = this.getFallbackWordList()
       this.wordSet = new Set(fallbackWords)
       this.wordArray = fallbackWords
       this.isLoaded = true
       this.usingFallback = true
-      
+
       if (this.errorNotificationCallback) {
         this.errorNotificationCallback(
-          `Unable to load main word bank after ${this.maxRetries} attempts. Using backup word list with ${fallbackWords.length} words.`, 
+          strings.wordBankUsingBackup(fallbackWords.length),
           true
         )
       }
-      
+
       return this.wordSet
     }
   }
@@ -185,7 +265,7 @@ export class WordBankManager implements IWordBankManager {
     this.usingFallback = false
     this.wordSet.clear()
     this.wordArray = []
-    
+
     return this.loadWordBank()
   }
 
@@ -215,11 +295,11 @@ export class WordBankManager implements IWordBankManager {
     if (!this.isLoaded) {
       throw new Error('Word bank not loaded. Call loadWordBank() first.')
     }
-    
+
     if (index < 0 || index >= this.wordArray.length) {
       throw new Error(`Index ${index} out of bounds. Word bank has ${this.wordArray.length} words.`)
     }
-    
+
     return this.wordArray[index]
   }
 
@@ -231,7 +311,7 @@ export class WordBankManager implements IWordBankManager {
     if (!this.isLoaded) {
       throw new Error('Word bank not loaded. Call loadWordBank() first.')
     }
-    
+
     return this.wordArray.length
   }
 
@@ -245,7 +325,7 @@ export class WordBankManager implements IWordBankManager {
     if (!this.isLoaded) {
       throw new Error('Word bank not loaded. Call loadWordBank() first.')
     }
-    
+
     return this.wordSet.has(word.toUpperCase())
   }
 }

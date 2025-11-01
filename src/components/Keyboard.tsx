@@ -3,6 +3,7 @@ import React, { useCallback, useContext, useEffect } from "react"
 import { AppContext } from "../App"
 import { LetterStatus } from "../helpers"
 import Key from "./Key"
+import strings from "../strings"
 
 const keys1 = ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P"]
 const keys2 = ["A", "S", "D", "F", "G", "H", "J", "K", "L"]
@@ -75,7 +76,7 @@ function Keyboard() {
         })}
       </div>
       <div className="line3">
-        <Key keyVal={"ENTER"} bigKey />
+        <Key keyVal={strings.enter} bigKey />
         {keys3.map((key) => {
           return (
             <Key
@@ -85,7 +86,7 @@ function Keyboard() {
             />
           )
         })}
-        <Key keyVal={"DELETE"} bigKey />
+        <Key keyVal={strings.delete} bigKey />
       </div>
     </div>
   )

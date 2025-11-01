@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react"
 import { StatisticsManager, IOverallStats, IDailyGameStats } from "../statisticsManager"
+import strings from "../strings"
 
 interface StatisticsProps {
   isVisible: boolean
@@ -24,7 +25,7 @@ function Statistics({ isVisible, onClose }: StatisticsProps) {
       setOverallStats(overall)
       setRecentStats(recent)
     } catch (error) {
-      console.error('Error loading statistics:', error)
+      console.error(strings.errors.loadingStatistics, error)
     }
   }
 
@@ -36,10 +37,7 @@ function Statistics({ isVisible, onClose }: StatisticsProps) {
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString)
-    return date.toLocaleDateString('en-US', { 
-      month: 'short', 
-      day: 'numeric' 
-    })
+    return date.toLocaleDateString('en-US', strings.shortDateFormat)
   }
 
   if (!isVisible || !overallStats) {
@@ -50,36 +48,36 @@ function Statistics({ isVisible, onClose }: StatisticsProps) {
     <div className="statistics-overlay">
       <div className="statistics-modal">
         <div className="statistics-header">
-          <h2>Statistics</h2>
+          <h2>{strings.closeStatistics}</h2>
           <button 
             className="close-button" 
             onClick={onClose}
-            aria-label="Close statistics"
+            aria-label={strings.a11y.closeStatistics}
           >
-            ×
+            {strings.dismissNotification}
           </button>
         </div>
 
         <div className="statistics-content">
           {/* Overall Statistics */}
           <div className="stats-section">
-            <h3>Overall Performance</h3>
+            <h3>{strings.overallPerformance}</h3>
             <div className="stats-grid">
               <div className="stat-item">
                 <div className="stat-number">{overallStats.gamesPlayed}</div>
-                <div className="stat-label">Played</div>
+                <div className="stat-label">{strings.played}</div>
               </div>
               <div className="stat-item">
                 <div className="stat-number">{overallStats.winPercentage}%</div>
-                <div className="stat-label">Win Rate</div>
+                <div className="stat-label">{strings.winRate}</div>
               </div>
               <div className="stat-item">
                 <div className="stat-number">{overallStats.currentStreak}</div>
-                <div className="stat-label">Current Streak</div>
+                <div className="stat-label">{strings.currentStreak}</div>
               </div>
               <div className="stat-item">
                 <div className="stat-number">{overallStats.maxStreak}</div>
-                <div className="stat-label">Max Streak</div>
+                <div className="stat-label">{strings.maxStreak}</div>
               </div>
             </div>
           </div>
@@ -87,7 +85,7 @@ function Statistics({ isVisible, onClose }: StatisticsProps) {
           {/* Guess Distribution */}
           {overallStats.gamesWon > 0 && (
             <div className="stats-section">
-              <h3>Guess Distribution</h3>
+              <h3>{strings.guessDistribution}</h3>
               <div className="guess-distribution">
                 {[1, 2, 3, 4, 5, 6].map(attempt => {
                   const count = overallStats.guessDistribution[attempt] || 0
@@ -111,7 +109,7 @@ function Statistics({ isVisible, onClose }: StatisticsProps) {
               </div>
               {overallStats.averageGuesses > 0 && (
                 <p className="average-guesses">
-                  Average guesses: {overallStats.averageGuesses}
+                  {strings.averageGuesses(overallStats.averageGuesses)}
                 </p>
               )}
             </div>
@@ -120,7 +118,7 @@ function Statistics({ isVisible, onClose }: StatisticsProps) {
           {/* Recent Games */}
           {recentStats.length > 0 && (
             <div className="stats-section">
-              <h3>Recent Games (Last 7 Days)</h3>
+              <h3>{strings.recentGames} ({strings.lastSevenDays})</h3>
               <div className="recent-games">
                 {recentStats.map(stat => (
                   <div key={stat.date} className="recent-game">
@@ -137,8 +135,8 @@ function Statistics({ isVisible, onClose }: StatisticsProps) {
           {/* No Games Message */}
           {overallStats.gamesPlayed === 0 && (
             <div className="no-games-message">
-              <p>No games played yet!</p>
-              <p>Complete your first daily Wortel to see statistics.</p>
+              <p>{strings.noGamesPlayed}</p>
+              <p>{strings.completeFirstGame}</p>
             </div>
           )}
         </div>

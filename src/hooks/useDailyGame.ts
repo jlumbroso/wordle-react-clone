@@ -2,6 +2,7 @@ import { useEffect, useState, useCallback } from "react"
 import { DailyGameManager } from "../dailyGameManager"
 import { IDailyGameState } from "../gameStateManager"
 import { LetterStatus } from "../helpers"
+import strings from "../strings"
 
 export interface UseDailyGameReturn {
   gameState: IDailyGameState | null
@@ -94,7 +95,7 @@ export function useDailyGame(): UseDailyGameReturn {
         }
       }
     } catch (error) {
-      console.error("Error updating game state:", error)
+      console.error(strings.errors.updatingGameState, error)
     }
   }, [gameState])
 
@@ -120,7 +121,7 @@ export function useDailyGame(): UseDailyGameReturn {
         })
       }
     } catch (error) {
-      console.error("Error completing game:", error)
+      console.error(strings.errors.completingGame, error)
     }
   }, [gameState])
 

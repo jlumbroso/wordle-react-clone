@@ -280,7 +280,7 @@ export class StatisticsManager {
         }
       }
       
-      console.log('All statistics have been reset')
+      // All statistics have been reset
     } catch (error) {
       console.error('Error resetting statistics:', error)
     }

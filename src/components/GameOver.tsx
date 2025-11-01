@@ -2,18 +2,14 @@ import React, { useState, useEffect } from "react"
 import { AppContext } from "../App"
 import { StatisticsManager } from "../statisticsManager"
 import Statistics from "./Statistics"
+import strings from "../strings"
 
 function GameOver() {
   const { gameOver, currAttempt, correctWord } = React.useContext(AppContext)
   const [showStatistics, setShowStatistics] = useState(false)
   
   // Get current date for display
-  const currentDate = new Date().toLocaleDateString('en-US', {
-    weekday: 'long',
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric'
-  })
+  const currentDate = new Date().toLocaleDateString('en-US', strings.dateFormat)
 
   // Record game completion in statistics when component mounts
   useEffect(() => {
@@ -45,25 +41,25 @@ function GameOver() {
     <>
       <div className="gameOver">
         <div className="game-completion-header">
-          <h2>Daily Wortel Complete!</h2>
+          <h2>{strings.dailyWortelComplete}</h2>
           <p className="completion-date">{currentDate}</p>
         </div>
         
         <div className="game-result">
           {gameOver.guessedWord ? (
             <>
-              <h3 className="success-message">🎉 Congratulations!</h3>
-              <p>You solved today's Wortel in {currAttempt.attempt} attempt{currAttempt.attempt !== 1 ? 's' : ''}!</p>
+              <h3 className="success-message">{strings.congratulations}</h3>
+              <p>{strings.solvedInAttempts(currAttempt.attempt)}</p>
             </>
           ) : (
             <>
-              <h3 className="failure-message">Better luck tomorrow!</h3>
-              <p>You'll get the next one!</p>
+              <h3 className="failure-message">{strings.betterLuckTomorrow}</h3>
+              <p>{strings.youllGetNextOne}</p>
             </>
           )}
           
           <div className="correct-word-display">
-            <h1>Today's word: <span className="word-highlight">{correctWord}</span></h1>
+            <h1>{strings.todaysWord} <span className="word-highlight">{correctWord}</span></h1>
           </div>
         </div>
 
@@ -71,18 +67,18 @@ function GameOver() {
           <button 
             className="stats-button"
             onClick={handleShowStatistics}
-            aria-label="View statistics"
+            aria-label={strings.a11y.viewStatistics}
           >
-            📊 Statistics
+            {strings.statistics}
           </button>
         </div>
 
         <div className="daily-game-info">
           <p className="next-game-info">
-            🕛 Come back tomorrow for a new daily challenge!
+            {strings.comeBackTomorrow}
           </p>
           <p className="game-rules-reminder">
-            Each day brings a new 5-letter Afrikaans word to guess.
+            {strings.dailyChallengeInfo}
           </p>
         </div>
       </div>

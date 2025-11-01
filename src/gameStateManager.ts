@@ -95,7 +95,7 @@ export class GameStateManager {
         const day = String(now.getDate()).padStart(2, '0')
         const fallbackDate = `${year}-${month}-${day}`
         
-        console.log('Using fallback local date:', fallbackDate)
+        // Using fallback local date
         return fallbackDate
       } catch (fallbackError) {
         console.warn('Local date fallback failed, using UTC:', fallbackError)
@@ -114,7 +114,7 @@ export class GameStateManager {
           )
         }
         
-        console.log('Using UTC date as final fallback:', utcDate)
+        // Using UTC date as final fallback
         return utcDate
       }
     }
@@ -207,7 +207,7 @@ export class GameStateManager {
       if (error instanceof DOMException) {
         if (error.code === 22 || error.name === 'QuotaExceededError') {
           // Storage quota exceeded
-          console.log('Storage quota exceeded, attempting cleanup...')
+          // Storage quota exceeded, attempting cleanup
           
           if (this.errorNotificationCallback) {
             this.errorNotificationCallback(
@@ -337,7 +337,7 @@ export class GameStateManager {
         }
 
         this.saveGameState(migratedState)
-        console.log('Successfully migrated legacy game state')
+        // Successfully migrated legacy game state
       }
 
       // Remove legacy state after migration
@@ -406,14 +406,14 @@ export class GameStateManager {
         try {
           localStorage.removeItem(key)
           removedCount++
-          console.log(`Cleared old game state: ${key}`)
+          // Cleared old game state
         } catch (removeError) {
           console.warn(`Failed to remove key ${key}:`, removeError)
         }
       })
 
       if (removedCount > 0) {
-        console.log(`Cleared ${removedCount} old game states`)
+        // Cleared old game states
       }
 
       // If still having issues, try more aggressive cleanup
@@ -434,7 +434,7 @@ export class GameStateManager {
    */
   private static emergencyStorageCleanup(): void {
     try {
-      console.log('Performing emergency storage cleanup...')
+      // Performing emergency storage cleanup
       
       const gameStateKeys: { key: string; date: Date }[] = []
       
@@ -466,13 +466,13 @@ export class GameStateManager {
       keysToRemove.forEach(key => {
         try {
           localStorage.removeItem(key)
-          console.log(`Emergency cleanup removed: ${key}`)
+          // Emergency cleanup removed key
         } catch (removeError) {
           console.warn(`Failed to remove key during emergency cleanup: ${key}`)
         }
       })
       
-      console.log(`Emergency cleanup completed. Kept ${keysToKeep.length} recent states, removed ${keysToRemove.length} old states.`)
+      // Emergency cleanup completed
       
     } catch (error) {
       console.error('Emergency storage cleanup failed:', error)
