@@ -2,6 +2,8 @@ applications:
     app:
         type: 'nodejs:24'
 
+        container_profile: HIGH_MEMORY
+
         hooks:
             build: |
                 npm run build
