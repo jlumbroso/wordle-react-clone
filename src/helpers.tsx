@@ -1,5 +1,6 @@
 import wordMainBank from "./wordle-nytimes-main-bank.txt"
 import wordAcceptableBank from "./wordle-nytimes-acceptable-bank.txt"
+import { generateAfrikaansWordSet, wordBankManager } from "./wordBank"
 
 export enum LetterStatus {
   Unknown = 0,
@@ -142,6 +143,9 @@ export async function generateMainWordSet(): Promise<{ wordSet: Set<string> }> {
   wordSet = response.wordSet
   return { wordSet }
 }
+
+// Export Afrikaans word functions for compatibility
+export { generateAfrikaansWordSet, wordBankManager }
 
 export function getRandomItemFromSet<X>(set: Set<X>) {
   const arr = Array.from(set.keys())
