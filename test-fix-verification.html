@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Invalid Word Input Fix</title>
+    <style>
+        body {
+            background-color: #121212;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        
+        .test-steps {
+            background-color: #2a2a2a;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .step {
+            margin: 10px 0;
+            padding: 10px;
+            border-left: 3px solid #528d4e;
+            background-color: #1a1a1a;
+        }
+        
+        .expected {
+            color: #528d4e;
+            font-weight: bold;
+        }
+        
+        .issue {
+            color: #d32f2f;
+            font-weight: bold;
+        }
+        
+        .fix {
+            color: #b49f39;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>Invalid Word Input Fix Verification</h1>
+    
+    <div class="test-steps">
+        <h2>Test Steps to Reproduce the Bug:</h2>
+        
+        <div class="step">
+            <strong>Step 1:</strong> Go to <a href="http://localhost:3000" target="_blank">http://localhost:3000</a>
+        </div>
+        
+        <div class="step">
+            <strong>Step 2:</strong> Type any 5-letter word that's NOT in the Afrikaans dictionary (e.g., "ZZZZZ", "QWERT", "ABCDE")
+        </div>
+        
+        <div class="step">
+            <strong>Step 3:</strong> Press Enter to submit the invalid word
+            <br><span class="expected">Expected:</span> Row should vibrate, toast message should appear
+        </div>
+        
+        <div class="step">
+            <strong>Step 4:</strong> Try to type new letters or use backspace
+            <br><span class="issue">Previous Issue:</span> Input would be completely blocked - "Input blocked: row is full" in console
+            <br><span class="fix">After Fix:</span> Should be able to backspace and type new letters immediately
+        </div>
+        
+        <div class="step">
+            <strong>Step 5:</strong> Try typing a valid word and submitting
+            <br><span class="expected">Expected:</span> Should work normally with tile flip animation
+        </div>
+    </div>
+    
+    <div class="test-steps">
+        <h2>What the Fix Changed:</h2>
+        
+        <div class="step">
+            <strong>Before:</strong> Input was blocked during vibration animation because of:
+            <code>if (revealingRow !== null || vibratingRow !== null) return</code>
+        </div>
+        
+        <div class="step">
+            <strong>After:</strong> Input is allowed during vibration, only blocked during reveal animation:
+            <code>if (revealingRow !== null) return</code>
+        </div>
+        
+        <div class="step">
+            <strong>Logic:</strong> Users should be able to edit their word during the vibration feedback, but not during the reveal animation of a valid word.
+        </div>
+    </div>
+    
+    <div class="test-steps">
+        <h2>Console Debugging:</h2>
+        <p>Open browser DevTools (F12) and watch the console while testing. You should see:</p>
+        
+        <div class="step">
+            <strong>Valid behavior:</strong> No "Input blocked" messages when typing after invalid word
+        </div>
+        
+        <div class="step">
+            <strong>Debug info:</strong> Game state logging showing currAttempt, vibratingRow, etc.
+        </div>
+    </div>
+</body>
+</html>

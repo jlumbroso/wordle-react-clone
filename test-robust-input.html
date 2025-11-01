@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Robust Input Handling</title>
+    <style>
+        body {
+            background-color: #121212;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            border: 1px solid #555;
+            border-radius: 8px;
+        }
+        
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        
+        .status.blocked {
+            background-color: #d32f2f;
+            color: white;
+        }
+        
+        .status.allowed {
+            background-color: #528d4e;
+            color: white;
+        }
+        
+        .status.animating {
+            background-color: #b49f39;
+            color: white;
+        }
+        
+        button {
+            background-color: #528d4e;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        
+        button:hover {
+            background-color: #6ba068;
+        }
+        
+        button:disabled {
+            background-color: #555;
+            cursor: not-allowed;
+        }
+        
+        .game-state {
+            background-color: #2a2a2a;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        
+        .game-state pre {
+            margin: 0;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Test Robust Input Handling</h1>
+    <p>This simulates the game state conditions that could block input after invalid word submission.</p>
+    
+    <div class="test-section">
+        <h2>Game State Simulation</h2>
+        <div class="game-state">
+            <pre id="gameState">Game State: Normal</pre>
+        </div>
+        
+        <button onclick="simulateInvalidWord()">Simulate Invalid Word</button>
+        <button onclick="simulateGameOver()">Simulate Game Over</button>
+        <button onclick="simulateRevealAnimation()">Simulate Reveal Animation</button>
+        <button onclick="resetState()">Reset State</button>
+    </div>
+    
+    <div class="test-section">
+        <h2>Input Testing</h2>
+        <div id="inputStatus" class="status allowed">Input: ALLOWED</div>
+        
+        <button onclick="testLetterInput()">Test Letter Input</button>
+        <button onclick="testEnterInput()">Test Enter Input</button>
+        <button onclick="testDeleteInput()">Test Delete Input</button>
+    </div>
+    
+    <div class="test-section">
+        <h2>Animation State</h2>
+        <div id="animationStatus" class="status">No Animation</div>
+        
+        <button onclick="testVibrationAnimation()">Test Vibration</button>
+        <button onclick="testRevealAnimation()">Test Reveal</button>
+    </div>
+    
+    <script>
+        // Simulate game state
+        let gameState = {
+            gameOver: false,
+            revealingRow: null,
+            vibratingRow: null,
+            currAttempt: { attempt: 0, letterPos: 0 }
+        };
+        
+        function updateDisplay() {
+            document.getElementById('gameState').textContent = JSON.stringify(gameState, null, 2);
+            
+            // Check if input should be blocked
+            const inputBlocked = gameState.gameOver || 
+                                gameState.revealingRow !== null || 
+                                gameState.vibratingRow !== null;
+            
+            const statusEl = document.getElementById('inputStatus');
+            if (inputBlocked) {
+                statusEl.textContent = 'Input: BLOCKED';
+                statusEl.className = 'status blocked';
+            } else {
+                statusEl.textContent = 'Input: ALLOWED';
+                statusEl.className = 'status allowed';
+            }
+            
+            // Update animation status
+            const animationEl = document.getElementById('animationStatus');
+            if (gameState.vibratingRow !== null) {
+                animationEl.textContent = `Vibrating Row: ${gameState.vibratingRow}`;
+                animationEl.className = 'status animating';
+            } else if (gameState.revealingRow !== null) {
+                animationEl.textContent = `Revealing Row: ${gameState.revealingRow}`;
+                animationEl.className = 'status animating';
+            } else {
+                animationEl.textContent = 'No Animation';
+                animationEl.className = 'status';
+            }
+        }
+        
+        function simulateInvalidWord() {
+            gameState.vibratingRow = gameState.currAttempt.attempt;
+            updateDisplay();
+            
+            // Simulate the timeout clearing
+            setTimeout(() => {
+                gameState.vibratingRow = null;
+                updateDisplay();
+            }, 500);
+        }
+        
+        function simulateGameOver() {
+            gameState.gameOver = true;
+            updateDisplay();
+        }
+        
+        function simulateRevealAnimation() {
+            gameState.revealingRow = gameState.currAttempt.attempt;
+            updateDisplay();
+            
+            // Simulate the timeout clearing
+            setTimeout(() => {
+                gameState.revealingRow = null;
+                gameState.currAttempt.attempt++;
+                gameState.currAttempt.letterPos = 0;
+                updateDisplay();
+            }, 2000);
+        }
+        
+        function resetState() {
+            gameState = {
+                gameOver: false,
+                revealingRow: null,
+                vibratingRow: null,
+                currAttempt: { attempt: 0, letterPos: 0 }
+            };
+            updateDisplay();
+        }
+        
+        function testLetterInput() {
+            const inputBlocked = gameState.gameOver || 
+                                gameState.revealingRow !== null || 
+                                gameState.vibratingRow !== null ||
+                                gameState.currAttempt.letterPos >= 5;
+            
+            if (inputBlocked) {
+                alert('Letter input would be BLOCKED');
+            } else {
+                gameState.currAttempt.letterPos++;
+                alert('Letter input ALLOWED');
+                updateDisplay();
+            }
+        }
+        
+        function testEnterInput() {
+            const inputBlocked = gameState.gameOver || 
+                                gameState.revealingRow !== null || 
+                                gameState.vibratingRow !== null ||
+                                gameState.currAttempt.letterPos !== 5;
+            
+            if (inputBlocked) {
+                alert('Enter input would be BLOCKED');
+            } else {
+                alert('Enter input ALLOWED');
+            }
+        }
+        
+        function testDeleteInput() {
+            const inputBlocked = gameState.gameOver || 
+                                gameState.revealingRow !== null || 
+                                gameState.vibratingRow !== null ||
+                                gameState.currAttempt.letterPos === 0;
+            
+            if (inputBlocked) {
+                alert('Delete input would be BLOCKED');
+            } else {
+                gameState.currAttempt.letterPos--;
+                alert('Delete input ALLOWED');
+                updateDisplay();
+            }
+        }
+        
+        function testVibrationAnimation() {
+            simulateInvalidWord();
+        }
+        
+        function testRevealAnimation() {
+            simulateRevealAnimation();
+        }
+        
+        // Initialize display
+        updateDisplay();
+    </script>
+</body>
+</html>

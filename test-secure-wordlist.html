@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Test Secure Word List</title>
+    <style>
+        body {
+            background-color: #121212;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        .test-section {
+            background-color: #2a2a2a;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .success {
+            color: #528d4e;
+            font-weight: bold;
+        }
+
+        .error {
+            color: #d32f2f;
+            font-weight: bold;
+        }
+
+        .info {
+            color: #b49f39;
+            font-weight: bold;
+        }
+
+        pre {
+            background-color: #1a1a1a;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Secure Word List Test</h1>
+
+    <div class="test-section">
+        <h2>✅ Security Test: Word List Not Accessible via HTTP</h2>
+        <p class="success">The word list should NOT be accessible at <code>/woorde.txt</code></p>
+        <p>Test this by visiting: <a href="http://localhost:3000/woorde.txt"
+                target="_blank">http://localhost:3000/woorde.txt</a></p>
+        <p class="info">Expected: Should return the main HTML page (404 fallback), not the word list</p>
+    </div>
+
+    <div class="test-section">
+        <h2>🎮 Functionality Test: Game Still Works</h2>
+        <p>Test that the game can still validate words:</p>
+        <ol>
+            <li>Go to <a href="http://localhost:3000" target="_blank">http://localhost:3000</a></li>
+            <li>Try typing a valid Afrikaans word (e.g., "AARDE", "WOORD", "SPEEL")</li>
+            <li>Press Enter - should work normally</li>
+            <li>Try an invalid word (e.g., "ZZZZZ") - should show vibration and toast</li>
+        </ol>
+        <p class="success">Expected: Game should work normally despite word list being secure</p>
+    </div>
+
+    <div class="test-section">
+        <h2>🔧 Technical Details</h2>
+        <h3>How it works now:</h3>
+        <ul>
+            <li><strong>Location</strong>: <code>src/woorde.txt</code></li>
+            <li><strong>Loading</strong>: Imported as ES6 module during build</li>
+            <li><strong>Security</strong>: Bundled into JavaScript, not served as static file</li>
+            <li><strong>Access</strong>: Only loaded once during app initialization</li>
+        </ul>
+
+        <h3>Benefits:</h3>
+        <ul>
+            <li>✅ Users cannot download the complete word list</li>
+            <li>✅ No HTTP requests needed for word loading</li>
+            <li>✅ Faster loading (bundled with app)</li>
+            <li>✅ Works offline</li>
+        </ul>
+    </div>
+
+    <div class="test-section">
+        <h2>📝 Word List Management</h2>
+        <p>To update the word list:</p>
+        <pre><code># Edit the word list
+nano src/woorde.txt
+
+# Restart the development server
+npm start</code></pre>
+
+        <p class="info">The word list is now part of the source code, not a public asset</p>
+    </div>
+
+    <div class="test-section">
+        <h2>🚨 Troubleshooting</h2>
+        <p>If words aren't being recognized:</p>
+        <ol>
+            <li>Check that <code>src/woorde.txt</code> exists</li>
+            <li>Verify words are lowercase, one per line, exactly 5 letters</li>
+            <li>Restart the development server</li>
+            <li>Check browser console for any import errors</li>
+        </ol>
+    </div>
+</body>
+
+</html>

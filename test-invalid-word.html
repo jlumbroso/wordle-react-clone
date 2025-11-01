@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Test Invalid Word Animation</title>
+    <style>
+        body {
+            background-color: #121212;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        .test-row {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .test-tile {
+            width: 60px;
+            height: 60px;
+            background-color: #2a2a2a;
+            border: 2px solid #555;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            border-radius: 5px;
+        }
+
+        .vibrating {
+            animation: vibrate 0.5s ease-in-out;
+        }
+
+        @keyframes vibrate {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            10%,
+            30%,
+            50%,
+            70%,
+            90% {
+                transform: translateX(-8px);
+            }
+
+            20%,
+            40%,
+            60%,
+            80% {
+                transform: translateX(8px);
+            }
+        }
+
+        .toast {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: #3a393c;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+            border: 2px solid #555;
+            opacity: 0;
+            animation: toastFadeIn 0.3s ease-out forwards;
+        }
+
+        @keyframes toastFadeIn {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.8);
+            }
+
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        button {
+            background-color: #528d4e;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px;
+        }
+
+        button:hover {
+            background-color: #6ba068;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Test Invalid Word Animation</h1>
+    <p>This tests the vibration animation and toast message for invalid words.</p>
+
+    <div class="test-row" id="testRow">
+        <div class="test-tile">T</div>
+        <div class="test-tile">E</div>
+        <div class="test-tile">S</div>
+        <div class="test-tile">T</div>
+        <div class="test-tile">S</div>
+    </div>
+
+    <button onclick="testAnimation()">Test Invalid Word Animation</button>
+    <button onclick="clearToast()">Clear Toast</button>
+
+    <script>
+        function testAnimation() {
+            const row = document.getElementById('testRow');
+
+            // Add vibration animation
+            row.classList.add('vibrating');
+
+            // Show toast message
+            showToast('Woord nie gevind nie');
+
+            // Remove vibration after animation completes
+            setTimeout(() => {
+                row.classList.remove('vibrating');
+            }, 500);
+
+            // Hide toast after 2 seconds
+            setTimeout(() => {
+                clearToast();
+            }, 2000);
+        }
+
+        function showToast(message) {
+            // Remove existing toast
+            clearToast();
+
+            // Create new toast
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = message;
+            toast.id = 'toast';
+            document.body.appendChild(toast);
+        }
+
+        function clearToast() {
+            const existingToast = document.getElementById('toast');
+            if (existingToast) {
+                existingToast.remove();
+            }
+        }
+    </script>
+</body>
+
+</html>
