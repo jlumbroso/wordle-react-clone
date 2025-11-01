@@ -17,15 +17,13 @@ const createMockLocalStorage = () => {
     getItem: jest.fn((key: string) => store[key] || null),
     setItem: jest.fn((key: string, value: string) => {
       if (shouldThrowQuotaError) {
-        const error = new DOMException('QuotaExceededError')
-        error.code = 22
-        error.name = 'QuotaExceededError'
+        const error = new DOMException('QuotaExceededError', 'QuotaExceededError')
+        Object.defineProperty(error, 'code', { value: 22, writable: false })
         throw error
       }
       if (shouldThrowSecurityError) {
-        const error = new DOMException('SecurityError')
-        error.code = 18
-        error.name = 'SecurityError'
+        const error = new DOMException('SecurityError', 'SecurityError')
+        Object.defineProperty(error, 'code', { value: 18, writable: false })
         throw error
       }
       if (shouldThrowGenericError) {

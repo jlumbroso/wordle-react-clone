@@ -75,9 +75,33 @@ export class WordBankManager implements IWordBankManager {
     this.loadAttempts++
 
     try {
-      const response = await fetch('/woorde.txt')
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}: ${response.statusText}`)
+      // Try multiple paths to handle both development and production environments
+      const possiblePaths = [
+        '/woorde.txt',
+        `${process.env.PUBLIC_URL}/woorde.txt`,
+        '/wordle-react-clone/woorde.txt'
+      ]
+      
+      let response: Response | null = null
+      let lastError: Error | null = null
+      
+      for (const path of possiblePaths) {
+        try {
+          response = await fetch(path)
+          if (response.ok) {
+            console.log(`Successfully loaded word bank from: ${path}`)
+            break
+          } else {
+            console.warn(`Failed to load from ${path}: ${response.status} ${response.statusText}`)
+          }
+        } catch (error) {
+          console.warn(`Error fetching from ${path}:`, error)
+          lastError = error as Error
+        }
+      }
+      
+      if (!response || !response.ok) {
+        throw lastError || new Error(`Failed to load word bank from any path. Last status: ${response?.status}`)
       }
       
       const text = await response.text()
