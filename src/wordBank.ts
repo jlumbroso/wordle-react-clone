@@ -4,6 +4,7 @@
  */
 
 import strings from './strings'
+import { woordeLys } from './woordeLys'
 
 export interface IWordBankManager {
   loadWordBank(): Promise<Set<string>>
@@ -87,113 +88,32 @@ export class WordBankManager implements IWordBankManager {
     this.loadAttempts++
 
     try {
-      // Try multiple paths to handle both development and production environments
-      const possiblePaths = [
-        '/woorde.txt',
-        `${process.env.PUBLIC_URL}/woorde.txt`,
-        '/wordle-react-clone/woorde.txt'
-      ]
+      // Use imported word list text directly (no HTTP fetch needed)
+      const text = woordeLys
 
-      let response: Response | null = null
-      let lastError: Error | null = null
-
-      let validText: string | null = null
-
-      for (const path of possiblePaths) {
-        try {
-          const testResponse = await fetch(path)
-          if (testResponse.ok) {
-            const text = await testResponse.text()
-
-            // Check if we actually got a text file, not HTML
-            if (text.trim().startsWith('<!DOCTYPE html>') || text.trim().startsWith('<html')) {
-              // Got HTML instead of text file, trying next path
-              continue
-            }
-
-            // If we got here, we have valid text content
-            // Successfully loaded word bank
-            validText = text
-            response = testResponse
-            break
-          } else {
-            // Failed to load from this path, trying next
-          }
-        } catch (error) {
-          // Error fetching from this path, trying next
-          lastError = error as Error
-        }
-      }
-
-      if (!validText) {
-        // All fetch attempts failed, trying embedded word list
-
-        // Try using an embedded subset of words as immediate fallback
-        const embeddedWords = [
-          'AANDE', 'AANRY', 'AARDE', 'ADRES', 'AFDEK', 'AGENT', 'AGTER', 'AKSIE',
-          'ALARM', 'ALBEI', 'ALBUM', 'ALDUS', 'ALLES', 'ALMAL', 'ALTYD', 'AMPER',
-          'ANDER', 'ANGEL', 'APART', 'APIES', 'APPEL', 'ARMES', 'ARTSE', 'ASEMS',
-          'ASOOK', 'ASPEK', 'ATLAS', 'BAARD', 'BABAS', 'BAKKE', 'BASIS', 'BEDEK',
-          'BEDEL', 'BEDRA', 'BEELD', 'BEGIN', 'BEHOU', 'BEKAF', 'BEKEN', 'BEKOM',
-          'BEKYK', 'BELAS', 'BELET', 'BELIG', 'BEMAN', 'BENDE', 'BENUT', 'BEOOG',
-          'BEREI', 'BERGE', 'BERIG', 'BESEF', 'BESEM', 'BESET', 'BESIG', 'BESIT',
-          'BESTE', 'BETER', 'BETIG', 'BETON', 'BEURS', 'BEURT', 'BEVAT', 'BEVEL',
-          'BEWUS', 'BEWYS', 'BINNE', 'BISAR', 'BLAAI', 'BLAAR', 'BLAAS', 'BLANK',
-          'BLARE', 'BLASE', 'BLEEK', 'BLEIK', 'BLIND', 'BLINK', 'BLITS', 'BLOED',
-          'BLOEI', 'BLOOT', 'BLOTE', 'BOAAN', 'BOEKE', 'BOERE', 'BOETE', 'BOLLE',
-          'BOMME', 'BOORD', 'BORDE', 'BORGE', 'BRAND', 'BREED', 'BREEK', 'BREIN',
-          'BREUK', 'BRIEF', 'BRING', 'BROEI', 'BROEK', 'BROER', 'BRONS', 'BROOD',
-          'BRUID', 'BRUIN', 'BRUTO', 'BUISE', 'BUITE', 'BULLE', 'BULTE', 'BUURT',
-          'BYDRA', 'BYEEN', 'BYHOU', 'CHAOS', 'DADER', 'DAMES', 'DANIG', 'DAREM',
-          'DASSE', 'DATUM', 'DEBAT', 'DECOR', 'DEELS', 'DEKEN', 'DENKE', 'DERDE',
-          'DEURE', 'DIEET', 'DIENS', 'DIERE', 'DIGBY', 'DINGE', 'DIREK', 'DOEKE',
-          'DOELE', 'DOKKE', 'DONSE', 'DOOIE', 'DOPPE', 'DORPE', 'DOSIS', 'DOSYN',
-          'DOWWE', 'DRAAD', 'DRAAI', 'DRAER', 'DRAMA', 'DRANG', 'DRANK', 'DREIG',
-          'DRING', 'DRINK', 'DROME', 'DRONK', 'DROOG', 'DROOM', 'DRUIP', 'DRYWE'
-        ]
-
-        this.wordSet = new Set(embeddedWords)
-        this.wordArray = embeddedWords
-        this.isLoaded = true
-        this.usingFallback = true
-
-        // Using embedded word list as fallback
-
-        if (this.errorNotificationCallback) {
-          this.errorNotificationCallback(
-            strings.wordBankUsingEmbedded(embeddedWords.length),
-            true
-          )
-        }
-
-        return this.wordSet
-      }
-
-      if (!validText || validText.trim().length === 0) {
+      if (!text || text.trim().length === 0) {
         throw new Error('Word bank file is empty')
       }
 
-      const text = validText
-
       const lines = text.split('\n')
-      const trimmedWords = lines.map(word => word.trim())
-      const uppercaseWords = trimmedWords.map(word => word.toUpperCase())
-      const fiveLetterWords = uppercaseWords.filter(word => word.length === 5)
-      const nonEmptyWords = fiveLetterWords.filter(word => word.length > 0)
+      const trimmedWords = lines.map((word: string) => word.trim())
+      const uppercaseWords = trimmedWords.map((word: string) => word.toUpperCase())
+      const fiveLetterWords = uppercaseWords.filter((word: string) => word.length === 5)
+      const nonEmptyWords = fiveLetterWords.filter((word: string) => word.length > 0)
 
       // More permissive filtering - allow common Afrikaans characters
-      const alphabeticWords = nonEmptyWords.filter(word => /^[A-ZÀ-ÿ]+$/.test(word))
+      const alphabeticWords = nonEmptyWords.filter((word: string) => /^[A-ZÀ-ÿ]+$/.test(word))
 
       let words = alphabeticWords
 
       // If no words pass the strict filter, try a more lenient approach
       if (words.length === 0) {
-        words = fiveLetterWords.filter(word => word.trim().length === 5 && /^[a-zA-ZÀ-ÿ]+$/.test(word))
+        words = fiveLetterWords.filter((word: string) => word.trim().length === 5 && /^[a-zA-ZÀ-ÿ]+$/.test(word))
       }
 
       // If still no words, try the most basic filter
       if (words.length === 0) {
-        words = fiveLetterWords.filter(word => word.trim().length === 5)
+        words = fiveLetterWords.filter((word: string) => word.trim().length === 5)
       }
 
       if (words.length === 0) {
@@ -219,23 +139,7 @@ export class WordBankManager implements IWordBankManager {
     } catch (error) {
       console.error(`Word bank load attempt ${this.loadAttempts} failed:`, error)
 
-      // If we haven't exceeded max retries, try again
-      if (this.loadAttempts < this.maxRetries) {
-        if (this.errorNotificationCallback) {
-          this.errorNotificationCallback(
-            strings.wordBankLoadFailed(this.loadAttempts, this.maxRetries),
-            true
-          )
-        }
-
-        // Wait before retrying
-        await new Promise(resolve => setTimeout(resolve, this.retryDelay))
-        return this.loadWordBankWithRetry()
-      }
-
-      // All retries exhausted, use fallback
-      // All word bank load attempts failed, using fallback
-
+      // If we can't load the imported file, use fallback
       const fallbackWords = this.getFallbackWordList()
       this.wordSet = new Set(fallbackWords)
       this.wordArray = fallbackWords

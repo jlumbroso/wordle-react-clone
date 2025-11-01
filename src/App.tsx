@@ -3,6 +3,7 @@ import {
   Dispatch,
   SetStateAction,
   useEffect,
+  useRef,
   useState,
 } from "react"
 
@@ -43,6 +44,9 @@ export interface IWordleGameContext {
   setGameOver: Dispatch<
     SetStateAction<{ gameOver: boolean; guessedWord: boolean }>
   >
+  revealingRow: number | null
+  revealingBoardStatus: LetterStatus[][] | null
+  vibratingRow: number | null
 }
 
 export const AppContext = createContext<IWordleGameContext>(
@@ -78,6 +82,28 @@ function App() {
     canRetry: boolean
   }>({ show: false, message: "", isError: false, canRetry: false })
   
+  const [revealingRow, setRevealingRow] = useState<number | null>(null)
+  const [revealingBoardStatus, setRevealingBoardStatus] = useState<LetterStatus[][] | null>(null)
+  const [invalidWordToast, setInvalidWordToast] = useState<{
+    show: boolean
+    message: string
+  }>({ show: false, message: "" })
+  const [vibratingRow, setVibratingRow] = useState<number | null>(null)
+  
+  // Refs to store timeout IDs for cleanup
+  const vibrationTimeoutRef = useRef<NodeJS.Timeout | null>(null)
+  const toastTimeoutRef = useRef<NodeJS.Timeout | null>(null)
+  
+  // Debug function to log game state (can be removed in production)
+  const logGameState = (context: string) => {
+    console.log(`[${context}] Game State:`, {
+      gameOver: gameOver.gameOver,
+      currAttempt,
+      revealingRow,
+      vibratingRow,
+      boardHasContent: board[currAttempt.attempt]?.some(cell => cell !== "")
+    })
+  }
 
 
   // Initialize Afrikaans word system and daily word selection
@@ -227,6 +253,18 @@ function App() {
     }
   }, [correctWord])
 
+  // Cleanup timeouts on unmount
+  useEffect(() => {
+    return () => {
+      if (vibrationTimeoutRef.current) {
+        clearTimeout(vibrationTimeoutRef.current)
+      }
+      if (toastTimeoutRef.current) {
+        clearTimeout(toastTimeoutRef.current)
+      }
+    }
+  }, [])
+
   // Handle date change - reset game for new daily word
   const handleDateChange = async () => {
     try {
@@ -317,7 +355,35 @@ function App() {
   }
 
   const onSelectLetter = (key: string) => {
-    if (currAttempt.letterPos >= 5) return
+    // Debug logging
+    if (process.env.NODE_ENV === 'development') {
+      logGameState(`onSelectLetter(${key})`)
+    }
+    
+    // Prevent input if game is over
+    if (gameOver.gameOver) {
+      console.log('Input blocked: game is over')
+      return
+    }
+    
+    // Prevent input during reveal animations (but allow during vibration)
+    if (revealingRow !== null) {
+      console.log('Input blocked: reveal animation in progress', { revealingRow })
+      return
+    }
+    
+    // Prevent input if current row is full
+    if (currAttempt.letterPos >= 5) {
+      console.log('Input blocked: row is full')
+      return
+    }
+    
+    // Prevent input if we've exceeded maximum attempts
+    if (currAttempt.attempt >= 6) {
+      console.log('Input blocked: max attempts reached')
+      return
+    }
+    
     const newBoard = [...board]
     newBoard[currAttempt.attempt][currAttempt.letterPos] = key
     setBoard(newBoard)
@@ -325,7 +391,18 @@ function App() {
   }
 
   const onDelete = () => {
+    // Prevent deletion if game is over
+    if (gameOver.gameOver) return
+    
+    // Prevent deletion during reveal animations (but allow during vibration)
+    if (revealingRow !== null) return
+    
+    // Prevent deletion if no letters to delete
     if (currAttempt.letterPos === 0) return
+    
+    // Prevent deletion if we've exceeded maximum attempts
+    if (currAttempt.attempt >= 6) return
+    
     const newBoard = [...board]
     newBoard[currAttempt.attempt][currAttempt.letterPos - 1] = ""
     setBoard(newBoard)
@@ -333,10 +410,69 @@ function App() {
   }
 
   const onEnter = () => {
-    if (currAttempt.letterPos !== 5) return
+    // Debug logging
+    if (process.env.NODE_ENV === 'development') {
+      logGameState('onEnter')
+    }
+    
+    // Prevent any action if game is over
+    if (gameOver.gameOver) {
+      console.log('Enter blocked: game is over')
+      return
+    }
+    
+    // Ensure we have a complete word
+    if (currAttempt.letterPos !== 5) {
+      console.log('Enter blocked: incomplete word', currAttempt.letterPos)
+      return
+    }
+
+    // Prevent multiple rapid submissions during reveal animations
+    if (revealingRow !== null) {
+      console.log('Enter blocked: reveal animation in progress', { revealingRow })
+      return
+    }
+    
+    // Prevent rapid resubmission during vibration
+    if (vibratingRow !== null) {
+      console.log('Enter blocked: vibration in progress', { vibratingRow })
+      return
+    }
 
     let currWord = board[currAttempt.attempt].join("").toUpperCase()
-    if (!wordBankManager.isValidWord(currWord)) return alert(strings.wordNotFound)
+    if (!wordBankManager.isValidWord(currWord)) {
+      // Clear any existing timeouts to prevent conflicts
+      if (vibrationTimeoutRef.current) {
+        clearTimeout(vibrationTimeoutRef.current)
+      }
+      if (toastTimeoutRef.current) {
+        clearTimeout(toastTimeoutRef.current)
+      }
+      
+      // Show vibration animation on current row
+      setVibratingRow(currAttempt.attempt)
+      
+      // Show toast message
+      setInvalidWordToast({
+        show: true,
+        message: strings.wordNotFound
+      })
+      
+      // Set up cleanup timeouts
+      vibrationTimeoutRef.current = setTimeout(() => {
+        setVibratingRow(null)
+        vibrationTimeoutRef.current = null
+      }, 500)
+      
+      toastTimeoutRef.current = setTimeout(() => {
+        setInvalidWordToast({ show: false, message: "" })
+        toastTimeoutRef.current = null
+      }, 2000)
+      
+      // IMPORTANT: Don't advance to next row for invalid words
+      // User should be able to continue editing the current row
+      return
+    }
 
     // compute the status of the letters
     const newBoardStatus = [...boardStatus]
@@ -344,62 +480,72 @@ function App() {
       currWord,
       correctWord
     )
-    setBoardStatus(newBoardStatus)
 
-    // defining here because it won't be refreshed after the setCurrAttempt
-    const nextAttemptCount = currAttempt.attempt + 1
-    const isGameWon = currWord === correctWord
-    const isGameOver = isGameWon || nextAttemptCount === 6
+    // Start the reveal animation
+    setRevealingRow(currAttempt.attempt)
+    setRevealingBoardStatus(newBoardStatus)
 
-    setCurrAttempt({
-      attempt: nextAttemptCount,
-      letterPos: 0,
-    })
+    // After all letters are revealed, update game state
+    setTimeout(() => {
+      setBoardStatus(newBoardStatus)
+      setRevealingRow(null)
+      setRevealingBoardStatus(null)
+      
+      // defining here because it won't be refreshed after the setCurrAttempt
+      const nextAttemptCount = currAttempt.attempt + 1
+      const isGameWon = currWord === correctWord
+      const isGameOver = isGameWon || nextAttemptCount === 6
 
-    if (isGameWon) {
-      setGameOver({
-        gameOver: true,
-        guessedWord: true,
-      })
-    } else if (nextAttemptCount === 6) {
-      setGameOver({
-        gameOver: true,
-        guessedWord: false,
-      })
-    }
-
-    // Save game state to localStorage and record statistics
-    try {
-      const currentDate = new Date().toLocaleDateString('en-CA')
-      const guesses = [...board.slice(0, currAttempt.attempt), board[currAttempt.attempt]]
-        .slice(0, nextAttemptCount)
-        .map(row => row.join(""))
-        .filter(guess => guess.length === 5)
-
-      const gameState = {
-        date: currentDate,
-        completed: isGameOver,
-        won: isGameWon,
-        attempts: nextAttemptCount,
-        guesses: guesses,
-        currentWord: correctWord,
-        board: [...board],
-        boardStatus: newBoardStatus,
-        currentAttempt: nextAttemptCount,
+      setCurrAttempt({
+        attempt: nextAttemptCount,
         letterPos: 0,
-        letterStatus: new Map(letterStatus),
-        gameOver: isGameOver
+      })
+
+      if (isGameWon) {
+        setGameOver({
+          gameOver: true,
+          guessedWord: true,
+        })
+      } else if (nextAttemptCount === 6) {
+        setGameOver({
+          gameOver: true,
+          guessedWord: false,
+        })
       }
 
-      GameStateManager.saveGameState(gameState)
+      // Save game state to localStorage and record statistics
+      try {
+        const currentDate = new Date().toLocaleDateString('en-CA')
+        const guesses = [...board.slice(0, currAttempt.attempt), board[currAttempt.attempt]]
+          .slice(0, nextAttemptCount)
+          .map(row => row.join(""))
+          .filter(guess => guess.length === 5)
 
-      // Record statistics if game is completed
-      if (isGameOver) {
-        StatisticsManager.recordGameCompletion(isGameWon, nextAttemptCount, guesses)
+        const gameState = {
+          date: currentDate,
+          completed: isGameOver,
+          won: isGameWon,
+          attempts: nextAttemptCount,
+          guesses: guesses,
+          currentWord: correctWord,
+          board: [...board],
+          boardStatus: newBoardStatus,
+          currentAttempt: nextAttemptCount,
+          letterPos: 0,
+          letterStatus: new Map(letterStatus),
+          gameOver: isGameOver
+        }
+
+        GameStateManager.saveGameState(gameState)
+
+        // Record statistics if game is completed
+        if (isGameOver) {
+          StatisticsManager.recordGameCompletion(isGameWon, nextAttemptCount, guesses)
+        }
+      } catch (error) {
+        console.error('Error saving game state:', error)
       }
-    } catch (error) {
-      console.error('Error saving game state:', error)
-    }
+    }, 5 * 300 + 600) // Wait for all letters (300ms each) + extra time for the last animation (600ms flip + 100ms pause)
   }
 
   const [showStatistics, setShowStatistics] = useState(false)
@@ -470,6 +616,13 @@ function App() {
         </div>
       )}
       
+      {/* Invalid Word Toast */}
+      {invalidWordToast.show && (
+        <div className="invalid-word-toast">
+          {invalidWordToast.message}
+        </div>
+      )}
+      
       <AppContext.Provider
         value={{
           board,
@@ -486,6 +639,9 @@ function App() {
           setLetterStatus,
           gameOver,
           setGameOver,
+          revealingRow,
+          revealingBoardStatus,
+          vibratingRow,
         }}
       >
         <div className="game">

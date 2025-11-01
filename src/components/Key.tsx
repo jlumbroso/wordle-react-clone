@@ -1,4 +1,4 @@
-import React, { useContext } from "react"
+import React, { useContext, useRef } from "react"
 import { AppContext } from "../App"
 import { LetterStatus } from "../helpers"
 
@@ -10,11 +10,27 @@ type Props = {
 
 function Key({ keyVal, bigKey, status }: Props) {
   const { onDelete, onEnter, onSelectLetter } = useContext(AppContext)
+  const keyRef = useRef<HTMLDivElement>(null)
 
   const selectLetter = () => {
-    if (keyVal === "DELETE") {
+    // Add pulse effect
+    if (keyRef.current) {
+      keyRef.current.classList.remove('pulse')
+      // Force reflow to restart animation
+      void keyRef.current.offsetHeight
+      keyRef.current.classList.add('pulse')
+      
+      // Remove class after animation
+      setTimeout(() => {
+        if (keyRef.current) {
+          keyRef.current.classList.remove('pulse')
+        }
+      }, 200)
+    }
+
+    if (keyVal === "VEE UIT") {
       onDelete()
-    } else if (keyVal === "ENTER") {
+    } else if (keyVal === "VOER IN") {
       onEnter()
     } else {
       onSelectLetter(keyVal)
@@ -38,6 +54,7 @@ function Key({ keyVal, bigKey, status }: Props) {
 
   return (
     <div
+      ref={keyRef}
       className="key"
       id={bigKey ? "big" : letterState}
       onClick={selectLetter}

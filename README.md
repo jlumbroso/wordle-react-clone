@@ -1,52 +1,268 @@
-_This repository was generated from the [`react-ts-starter`](https://github.com/jlumbroso/react-ts-starter) template of a React/TypeScript/GitHub Pages app repository. Visit that repository to learn more how to get started in self-hosted React with just a click of a button._
+# Woorde - Afrikaans Wordle Game
 
-# Wordle React Clone
+A polished, feature-rich Wordle clone built with React and TypeScript, featuring Afrikaans as the primary language with comprehensive game mechanics, animations, and daily word challenges.
 
-This repository contains a clone of the popular Wordle game in React, as spec'ed out and narrated by [@machadop1407](https://github.com/machadop1407) (see the [repo](https://github.com/machadop1407/Wordle-Clone-React/) and [corresponding video tutorial](https://www.youtube.com/watch?v=WDTNwmXUz2c&ab_channel=PedroTech)). The original project in is JavaScript, and this repository is in TypeScript, so some care was taken to ensure general correctness of the types — and `// @ts-ignore` is used as a temporary placeholders in some places.
+| ![Game Screenshot A](https://raw.githubusercontent.com/jlumbroso/wordle-react-clone/master/public/screenshot-wordle-v1-a.png) | ![Game Screenshot B](https://raw.githubusercontent.com/jlumbroso/wordle-react-clone/master/public/screenshot-wordle-v1-b.png) |
+| :--------------------------------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------------------: |
 
-| ![](https://raw.githubusercontent.com/jlumbroso/wordle-react-clone/master/public/screenshot-wordle-v1-a.png) | ![](https://raw.githubusercontent.com/jlumbroso/wordle-react-clone/master/public/screenshot-wordle-v1-b.png) |
-| :----------------------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------------: |
+## 🎮 Features
 
-## Design Notes
+### Core Game Mechanics
+- **Daily Word Challenge**: New 5-letter Afrikaans word every day
+- **6 Attempts**: Classic Wordle gameplay with six guesses
+- **Smart Word Validation**: Comprehensive word bank with fallback mechanisms
+- **Accurate Letter Matching**: Proper handling of duplicate letters and positioning
+- **Keyboard Integration**: Full keyboard support with visual feedback
 
-Here are some of the things I changed with respect to the original tutorial.
+### User Interface & Animations
+- **3D Tile Animations**: Staggered flip animations with smooth color transitions
+- **Pulse Animations**: Interactive button feedback on key presses
+- **Vibration Feedback**: Modern shake animation for invalid words
+- **Toast Notifications**: Clean, non-intrusive feedback messages
+- **Responsive Design**: Optimized for desktop and mobile devices
 
-- The originally provided word bank only contains about 2315 five-letter words, and omits a lot of plurals. This project now uses the New York Times word bank (this is the original Wordle word bank, [with some spring cleaning](https://arstechnica.com/gaming/2022/02/heres-how-the-new-york-times-changed-wordle/)), and [splits the lists](https://github.com/jlumbroso/wordle-react-clone/blob/4b6add69e63412ca5ddae7ed123bbb48f6d2aa06/src/helpers.tsx#L130-L144) into a set of "common" words from which to draw solutions, and a set of "acceptable" words from which to accept guesses.
+### Game State Management
+- **Persistent Progress**: Game state saved to localStorage
+- **Statistics Tracking**: Win/loss ratios and streak counters
+- **Daily Reset**: Automatic game reset at midnight
+- **Error Recovery**: Robust error handling and fallback systems
 
-- The original project does not colorize multiple occurrence of a letter in a guess accurately, [the `computeStatusGuess` algorithm is correct](https://github.com/jlumbroso/wordle-react-clone/blob/b13b0ceed3c9774775c74d5f383f2375ee83e496/src/helpers.tsx#L10-L60).
+### Internationalization
+- **Afrikaans Primary**: Default language with complete Afrikaans word bank
+- **English Backup**: Fallback English strings for development
+- **Translation Ready**: Modular string system for easy localization
 
-- The original project only allowed for keyboard keys to be either unknown or disabled, this project extends [the possible states to "almost" (correct letter but not position) and "correct" (correct letter and position)](https://github.com/jlumbroso/wordle-react-clone/blob/b13b0ceed3c9774775c74d5f383f2375ee83e496/src/components/Key.tsx#L24-L47).
+## 🚀 Quick Start
 
-## Coding Notes
+### Prerequisites
+- Node.js (version 16 or higher)
+- npm or yarn package manager
 
-The original video tutorial uses JavaScript, therefore using TypeScript required some adjustments — but fortunately, not as many as I had expected!
+### Installation
 
-- Use a React snippet expander, to handle the large quantities of boilerplate code needed with React (for instance [ES7+ React/Redux/React-Native snippets](https://marketplace.visualstudio.com/items?itemName=dsznajder.es7-react-js-snippets) in VS Code).
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/jlumbroso/wordle-react-clone.git
+   cd wordle-react-clone
+   ```
 
-- Use code reformatting on save, to standardize codebase. I used [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode) because it requires no/light configuration, and is broadly available. The configuration of options can be made [in the `package.json` file, at the `"prettier"` subsection](https://github.com/jlumbroso/wordle-react-clone/blob/de34f557f058558fb85916a1291508841f590d69/package.json#L39-L50).
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
 
-- Initially, create a `components` folder, and start drafting all components in this folder.
+3. **Start the development server**
+   ```bash
+   npm start
+   ```
 
-- When learning, initially TypeScript will give perplexing errors, and the explanations are poorly documented. So use `\\ @ts-ignore` for every line that gives type errors. Later, once comfortable enough, return to solve these errors.
+4. **Open your browser**
+   Navigate to `http://localhost:3000` to play the game
 
-  - TypeScript inferences are fairly powerful. Beyond adding a few `Props` type definitions (for instance in [`Key.tsx`](https://github.com/jlumbroso/wordle-react-clone/blob/de34f557f058558fb85916a1291508841f590d69/src/components/Key.tsx#L4-L8) or [`Letter.tsx`](https://github.com/jlumbroso/wordle-react-clone/blob/de34f557f058558fb85916a1291508841f590d69/src/components/Letter.tsx#L6-L9)), the main issue I had was with the Context API.
-  - Initially, as the code was taking shape, TypeScript was emitting a lot of `no-empty-pattern` and `no-unused-vars` warnings, that, upon deploy would be turned into block errors. To circumvent this (even temporarily), this can be added to the `package.json` under the `eslintConfig` subsection (see [example](https://github.com/jlumbroso/wordle-react-clone/blob/de34f557f058558fb85916a1291508841f590d69/package.json#L33-L37)):
-    ```json
-    "rules": {
-      "no-unused-vars": 0,
-      "no-empty-pattern": 0,
-      "@typescript-eslint/no-unused-vars": 0
-    }
-    ```
-  - See [`App.tsx`](https://github.com/jlumbroso/wordle-react-clone/blob/de34f557f058558fb85916a1291508841f590d69/src/App.tsx#L16-L37) for help in using correct typing annotations for Context API. The issue has to do with creating an initial empty/partial context and expanding it later in the code. If the type annotations allow for the context to be partial, then this will generate typing errors in other files. It is better to: (a) define a full-fledged typing interface and (b) cast an empty context to a full one (see [`App.tsx` lines 16-37](https://github.com/jlumbroso/wordle-react-clone/blob/de34f557f058558fb85916a1291508841f590d69/src/App.tsx#L16-L37), for an example of this).
-  - When importing the word bank (see [`helpers.tsx`](https://github.com/jlumbroso/wordle-react-clone/blob/8857d16e86d87b67eaeca298bc506015e7149b7d/src/helpers.tsx#L1)), TypeScript will complain because the text file has no typings. This can be solved by creating a `global.d.ts` file containing:
-    ```typescript
-    // allows import of .txt files in TypeScript
-    declare module "*.txt" {
-      const content: any
-      export default content
-    }
-    ```
-    See [StackOverflow](https://stackoverflow.com/a/57156718/408734) and [Webpack's documentation](https://webpack.js.org/guides/typescript/#importing-other-assets) for more information.
+### Building for Production
 
-- Since initially this project contains no tests, I had to tweak the Continuous Integration script (in [`gh-deploy.yaml`](https://github.com/jlumbroso/wordle-react-clone/blob/de34f557f058558fb85916a1291508841f590d69/.github/workflows/gh-deploy.yaml#L42)) to change `npm test` to `npm test -- --passWithNoTests` (otherwise, this testing part of the process sees the absence of tests as a failing error).
+```bash
+npm run build
+```
+
+The build artifacts will be stored in the `build/` directory.
+
+### Running Tests
+
+```bash
+npm test
+```
+
+Runs the comprehensive test suite including unit tests, integration tests, and edge case scenarios.
+
+## 🎯 How to Play
+
+1. **Guess the Word**: Try to guess the 5-letter Afrikaans word in 6 attempts
+2. **Color Feedback**: 
+   - 🟩 **Green**: Correct letter in the correct position
+   - 🟨 **Yellow**: Correct letter in the wrong position
+   - ⬜ **Grey**: Letter not in the word
+3. **Use the Keyboard**: Click on-screen keys or use your physical keyboard
+4. **Daily Challenge**: A new word is available every day at midnight
+
+## 🏗️ Architecture
+
+### Core Components
+
+- **`App.tsx`**: Main game component with state management and game logic
+- **`Letter.tsx`**: Individual tile component with 3D flip animations
+- **`Key.tsx`**: Keyboard key component with pulse animations and state tracking
+- **`Board.tsx`**: Game board layout and tile management
+
+### Game Systems
+
+- **`gameStateManager.ts`**: Handles game state persistence and localStorage operations
+- **`dailyWordSelector.ts`**: Manages daily word selection and date-based logic
+- **`statisticsManager.ts`**: Tracks game statistics and performance metrics
+- **`wordBank.ts`**: Word validation and bank management with fallback systems
+
+### Internationalization
+
+- **`strings.ts`**: Primary Afrikaans language strings
+- **`strings.en.ts`**: English backup strings for development
+
+## 🧪 Testing
+
+The project includes a comprehensive test suite covering:
+
+### Unit Tests
+- **Daily Word Selection**: Date-based word selection and validation
+- **Game State Management**: State persistence and localStorage operations
+- **Statistics Tracking**: Win/loss ratios and streak calculations
+- **Word Bank Management**: Word validation and fallback mechanisms
+
+### Integration Tests
+- **Daily Word System**: End-to-end daily word functionality
+- **Game Flow**: Complete game scenarios from start to finish
+- **Error Handling**: Graceful degradation and recovery
+
+### Edge Case Tests
+- **Date Boundaries**: Midnight transitions and timezone handling
+- **Storage Failures**: localStorage unavailability scenarios
+- **Network Issues**: Word bank loading failures and fallbacks
+
+Run tests with:
+```bash
+npm test                    # Interactive test runner
+npm test -- --coverage     # With coverage report
+npm test -- --watchAll     # Watch mode for development
+```
+
+## 🎨 Customization
+
+### Adding New Languages
+
+1. **Create Language File**
+   ```typescript
+   // src/strings.nl.ts (Dutch example)
+   export const strings = {
+     gameTitle: "Woordle",
+     // ... other translations
+   }
+   ```
+
+2. **Update Main Strings**
+   ```typescript
+   // src/strings.ts
+   import { strings as dutchStrings } from './strings.nl'
+   export const strings = dutchStrings
+   ```
+
+### Modifying Animations
+
+Animation settings can be adjusted in `src/App.css`:
+
+```css
+/* Tile flip animation duration */
+.letter.flip {
+  animation-duration: 0.6s; /* Adjust timing */
+}
+
+/* Stagger delay between tiles */
+.letter:nth-child(2) { animation-delay: 0.1s; }
+```
+
+### Word Bank Configuration
+
+Word banks are managed in `src/wordBank.ts` with multiple fallback levels:
+
+1. **Primary**: External word bank files
+2. **Secondary**: Embedded word lists
+3. **Fallback**: Hardcoded essential words
+
+## 🚀 Deployment
+
+### GitHub Pages
+
+The project is configured for automatic deployment to GitHub Pages:
+
+```bash
+npm run deploy
+```
+
+### Manual Deployment
+
+1. **Build the project**
+   ```bash
+   npm run build
+   ```
+
+2. **Deploy the `build/` directory** to your hosting service
+
+### Environment Variables
+
+- `GENERATE_SOURCEMAP=false`: Disables source maps in production
+- `PUBLIC_URL`: Set the base URL for deployment
+
+## 🛠️ Development
+
+### Code Style
+
+The project uses Prettier for consistent formatting:
+
+```json
+{
+  "tabWidth": 2,
+  "useTabs": false,
+  "printWidth": 80,
+  "singleQuote": false,
+  "semi": false,
+  "trailingComma": "es5"
+}
+```
+
+### TypeScript Configuration
+
+- **Strict Mode**: Enabled for type safety
+- **Module Resolution**: Node-style resolution
+- **Target**: ES2020 for modern browser support
+
+### File Structure
+
+```
+src/
+├── components/          # React components
+│   ├── Letter.tsx      # Individual tile component
+│   ├── Key.tsx         # Keyboard key component
+│   └── Board.tsx       # Game board layout
+├── hooks/              # Custom React hooks
+├── gameStateManager.ts # Game state persistence
+├── dailyWordSelector.ts # Daily word logic
+├── statisticsManager.ts # Statistics tracking
+├── wordBank.ts         # Word validation
+├── strings.ts          # Internationalization
+└── App.tsx            # Main application
+```
+
+## 📝 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 🙏 Acknowledgments
+
+- Original Wordle game by Josh Wardle
+- New York Times word bank for comprehensive word lists
+- React and TypeScript communities for excellent tooling
+- Afrikaans language community for word validation
+
+## 🐛 Contributing
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## 📊 Technical Specifications
+
+- **Framework**: React 18 with TypeScript
+- **Build Tool**: Create React App
+- **Testing**: Jest and React Testing Library
+- **Styling**: CSS3 with animations and transitions
+- **Storage**: localStorage for game state persistence
+- **Deployment**: GitHub Pages with automated CI/CD
