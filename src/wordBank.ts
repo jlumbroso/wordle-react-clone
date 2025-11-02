@@ -4,7 +4,7 @@
  */
 
 import strings from './strings'
-import { woordeLys } from './woordeLys'
+import { dailyWordList, validWordList } from './woordeLys'
 
 export interface IWordBankManager {
   loadWordBank(): Promise<Set<string>>
@@ -18,8 +18,8 @@ export interface IWordBankManager {
 }
 
 export class WordBankManager implements IWordBankManager {
-  private wordSet: Set<string> = new Set()
-  private wordArray: string[] = []
+  private validWordSet: Set<string> = new Set() // For word validation (list A + B)
+  private dailyWordArray: string[] = [] // For daily word selection (list A only)
   private isLoaded: boolean = false
   private loadAttempts: number = 0
   private maxRetries: number = 3
@@ -68,13 +68,13 @@ export class WordBankManager implements IWordBankManager {
   }
 
   /**
-   * Loads the Afrikaans word bank from woorde.txt with retry mechanism
+   * Loads the Afrikaans word bank from the imported word lists
    * Converts all words to uppercase for consistency
-   * @returns Promise<Set<string>> - Set of valid Afrikaans words
+   * @returns Promise<Set<string>> - Set of valid Afrikaans words for validation
    */
   async loadWordBank(): Promise<Set<string>> {
     if (this.isLoaded) {
-      return this.wordSet
+      return this.validWordSet
     }
 
     return this.loadWordBankWithRetry()
@@ -82,46 +82,50 @@ export class WordBankManager implements IWordBankManager {
 
   /**
    * Load word bank with retry mechanism
-   * @returns Promise<Set<string>> - Set of valid Afrikaans words
+   * @returns Promise<Set<string>> - Set of valid Afrikaans words for validation
    */
   private async loadWordBankWithRetry(): Promise<Set<string>> {
     this.loadAttempts++
 
     try {
-      // Use imported word list text directly (no HTTP fetch needed)
-      const text = woordeLys
-
-      if (!text || text.trim().length === 0) {
-        throw new Error('Word bank file is empty')
+      // Load daily word list (list A only - for daily word selection)
+      const dailyText = dailyWordList
+      if (!dailyText || dailyText.trim().length === 0) {
+        throw new Error('Daily word list is empty')
       }
 
-      const lines = text.split('\n')
-      const trimmedWords = lines.map((word: string) => word.trim())
-      const uppercaseWords = trimmedWords.map((word: string) => word.toUpperCase())
-      const fiveLetterWords = uppercaseWords.filter((word: string) => word.length === 5)
-      const nonEmptyWords = fiveLetterWords.filter((word: string) => word.length > 0)
-
-      // More permissive filtering - allow common Afrikaans characters
-      const alphabeticWords = nonEmptyWords.filter((word: string) => /^[A-ZÀ-ÿ]+$/.test(word))
-
-      let words = alphabeticWords
-
-      // If no words pass the strict filter, try a more lenient approach
-      if (words.length === 0) {
-        words = fiveLetterWords.filter((word: string) => word.trim().length === 5 && /^[a-zA-ZÀ-ÿ]+$/.test(word))
+      // Load valid word list (list A + B - for word validation)
+      const validText = validWordList
+      if (!validText || validText.trim().length === 0) {
+        throw new Error('Valid word list is empty')
       }
 
-      // If still no words, try the most basic filter
-      if (words.length === 0) {
-        words = fiveLetterWords.filter((word: string) => word.trim().length === 5)
+      // Process daily word list (for daily word selection)
+      const dailyLines = dailyText.split('\n')
+      const dailyTrimmed = dailyLines.map((word: string) => word.trim())
+      const dailyUppercase = dailyTrimmed.map((word: string) => word.toUpperCase())
+      const dailyFiveLetters = dailyUppercase.filter((word: string) => word.length === 5)
+      const dailyNonEmpty = dailyFiveLetters.filter((word: string) => word.length > 0)
+      const dailyAlphabetic = dailyNonEmpty.filter((word: string) => /^[A-ZÀ-ÿ]+$/.test(word))
+
+      // Process valid word list (for word validation)
+      const validLines = validText.split('\n')
+      const validTrimmed = validLines.map((word: string) => word.trim())
+      const validUppercase = validTrimmed.map((word: string) => word.toUpperCase())
+      const validFiveLetters = validUppercase.filter((word: string) => word.length === 5)
+      const validNonEmpty = validFiveLetters.filter((word: string) => word.length > 0)
+      const validAlphabetic = validNonEmpty.filter((word: string) => /^[A-ZÀ-ÿ]+$/.test(word))
+
+      if (dailyAlphabetic.length === 0) {
+        throw new Error('No valid 5-letter words found in daily word list')
       }
 
-      if (words.length === 0) {
-        throw new Error('No valid 5-letter words found in word bank file')
+      if (validAlphabetic.length === 0) {
+        throw new Error('No valid 5-letter words found in valid word list')
       }
 
-      this.wordSet = new Set(words)
-      this.wordArray = Array.from(this.wordSet)
+      this.dailyWordArray = dailyAlphabetic
+      this.validWordSet = new Set(validAlphabetic)
       this.isLoaded = true
       this.usingFallback = false
 
@@ -130,19 +134,19 @@ export class WordBankManager implements IWordBankManager {
       // Notify success if we had previous failures
       if (this.loadAttempts > 1 && this.errorNotificationCallback) {
         this.errorNotificationCallback(
-          strings.wordBankLoadSuccess(this.wordArray.length),
+          strings.wordBankLoadSuccess(validAlphabetic.length),
           false
         )
       }
 
-      return this.wordSet
+      return this.validWordSet
     } catch (error) {
       console.error(`Word bank load attempt ${this.loadAttempts} failed:`, error)
 
       // If we can't load the imported file, use fallback
       const fallbackWords = this.getFallbackWordList()
-      this.wordSet = new Set(fallbackWords)
-      this.wordArray = fallbackWords
+      this.validWordSet = new Set(fallbackWords)
+      this.dailyWordArray = fallbackWords
       this.isLoaded = true
       this.usingFallback = true
 
@@ -153,7 +157,7 @@ export class WordBankManager implements IWordBankManager {
         )
       }
 
-      return this.wordSet
+      return this.validWordSet
     }
   }
 
@@ -167,8 +171,8 @@ export class WordBankManager implements IWordBankManager {
     this.isLoaded = false
     this.loadAttempts = 0
     this.usingFallback = false
-    this.wordSet.clear()
-    this.wordArray = []
+    this.validWordSet.clear()
+    this.dailyWordArray = []
 
     return this.loadWordBank()
   }
@@ -190,8 +194,8 @@ export class WordBankManager implements IWordBankManager {
   }
 
   /**
-   * Gets a word by its index in the word array
-   * Used for deterministic daily word selection
+   * Gets a word by its index in the daily word array
+   * Used for deterministic daily word selection (only from list A)
    * @param index - The index of the word to retrieve
    * @returns string - The word at the specified index
    */
@@ -200,28 +204,28 @@ export class WordBankManager implements IWordBankManager {
       throw new Error('Word bank not loaded. Call loadWordBank() first.')
     }
 
-    if (index < 0 || index >= this.wordArray.length) {
-      throw new Error(`Index ${index} out of bounds. Word bank has ${this.wordArray.length} words.`)
+    if (index < 0 || index >= this.dailyWordArray.length) {
+      throw new Error(`Index ${index} out of bounds. Daily word list has ${this.dailyWordArray.length} words.`)
     }
 
-    return this.wordArray[index]
+    return this.dailyWordArray[index]
   }
 
   /**
-   * Gets the total number of words in the word bank
-   * @returns number - Total word count
+   * Gets the total number of words available for daily word selection
+   * @returns number - Total daily word count (list A only)
    */
   getWordCount(): number {
     if (!this.isLoaded) {
       throw new Error('Word bank not loaded. Call loadWordBank() first.')
     }
 
-    return this.wordArray.length
+    return this.dailyWordArray.length
   }
 
   /**
-   * Validates if a word exists in the Afrikaans word bank
-   * Used for checking user guesses
+   * Validates if a word exists in the valid word list
+   * Used for checking user guesses (includes both list A and list B)
    * @param word - The word to validate (case-insensitive)
    * @returns boolean - True if word is valid, false otherwise
    */
@@ -230,7 +234,7 @@ export class WordBankManager implements IWordBankManager {
       throw new Error('Word bank not loaded. Call loadWordBank() first.')
     }
 
-    return this.wordSet.has(word.toUpperCase())
+    return this.validWordSet.has(word.toUpperCase())
   }
 }
 
