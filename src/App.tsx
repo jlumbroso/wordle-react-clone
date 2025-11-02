@@ -94,16 +94,7 @@ function App() {
   const vibrationTimeoutRef = useRef<NodeJS.Timeout | null>(null)
   const toastTimeoutRef = useRef<NodeJS.Timeout | null>(null)
   
-  // Debug function to log game state (can be removed in production)
-  const logGameState = (context: string) => {
-    console.log(`[${context}] Game State:`, {
-      gameOver: gameOver.gameOver,
-      currAttempt,
-      revealingRow,
-      vibratingRow,
-      boardHasContent: board[currAttempt.attempt]?.some(cell => cell !== "")
-    })
-  }
+
 
 
   // Initialize Afrikaans word system and daily word selection
@@ -355,34 +346,17 @@ function App() {
   }
 
   const onSelectLetter = (key: string) => {
-    // Debug logging
-    if (process.env.NODE_ENV === 'development') {
-      logGameState(`onSelectLetter(${key})`)
-    }
-    
     // Prevent input if game is over
-    if (gameOver.gameOver) {
-      console.log('Input blocked: game is over')
-      return
-    }
+    if (gameOver.gameOver) return
     
     // Prevent input during reveal animations (but allow during vibration)
-    if (revealingRow !== null) {
-      console.log('Input blocked: reveal animation in progress', { revealingRow })
-      return
-    }
+    if (revealingRow !== null) return
     
     // Prevent input if current row is full
-    if (currAttempt.letterPos >= 5) {
-      console.log('Input blocked: row is full')
-      return
-    }
+    if (currAttempt.letterPos >= 5) return
     
     // Prevent input if we've exceeded maximum attempts
-    if (currAttempt.attempt >= 6) {
-      console.log('Input blocked: max attempts reached')
-      return
-    }
+    if (currAttempt.attempt >= 6) return
     
     const newBoard = [...board]
     newBoard[currAttempt.attempt][currAttempt.letterPos] = key
@@ -410,34 +384,17 @@ function App() {
   }
 
   const onEnter = () => {
-    // Debug logging
-    if (process.env.NODE_ENV === 'development') {
-      logGameState('onEnter')
-    }
-    
     // Prevent any action if game is over
-    if (gameOver.gameOver) {
-      console.log('Enter blocked: game is over')
-      return
-    }
+    if (gameOver.gameOver) return
     
     // Ensure we have a complete word
-    if (currAttempt.letterPos !== 5) {
-      console.log('Enter blocked: incomplete word', currAttempt.letterPos)
-      return
-    }
+    if (currAttempt.letterPos !== 5) return
 
     // Prevent multiple rapid submissions during reveal animations
-    if (revealingRow !== null) {
-      console.log('Enter blocked: reveal animation in progress', { revealingRow })
-      return
-    }
+    if (revealingRow !== null) return
     
     // Prevent rapid resubmission during vibration
-    if (vibratingRow !== null) {
-      console.log('Enter blocked: vibration in progress', { vibratingRow })
-      return
-    }
+    if (vibratingRow !== null) return
 
     let currWord = board[currAttempt.attempt].join("").toUpperCase()
     if (!wordBankManager.isValidWord(currWord)) {

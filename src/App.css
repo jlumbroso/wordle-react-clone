@@ -127,11 +127,9 @@ nav h1 {
   border: 2px solid #555;
   width: 80px;
   height: 80px;
-  line-height: 80px;
   display: grid;
   place-items: center;
   border-radius: 5px;
-  text-align: center;
   transition: transform 0.1s ease;
 }
 
@@ -249,8 +247,6 @@ nav h1 {
   display: grid;
   place-items: center;
   border-radius: 5px;
-  text-align: center;
-  line-height: 80px;
 }
 
 .letter-front {
@@ -319,12 +315,6 @@ nav h1 {
     width: 65px;
     height: 65px;
     font-size: 35px;
-    line-height: 65px;
-  }
-  
-  .letter-front,
-  .letter-back {
-    line-height: 65px;
   }
 
   .keyboard {
@@ -381,12 +371,6 @@ nav h1 {
     width: 55px;
     height: 55px;
     font-size: 30px;
-    line-height: 55px;
-  }
-  
-  .letter-front,
-  .letter-back {
-    line-height: 65px;
   }
 
   .keyboard {
@@ -437,12 +421,6 @@ nav h1 {
     width: 60px;
     height: 60px;
     font-size: 32px;
-    line-height: 60px;
-  }
-  
-  .letter-front,
-  .letter-back {
-    line-height: 60px;
   }
 
   .keyboard {
@@ -492,12 +470,6 @@ nav h1 {
     width: 48px;
     height: 48px;
     font-size: 26px;
-    line-height: 48px;
-  }
-  
-  .letter-front,
-  .letter-back {
-    line-height: 48px;
   }
 
   .keyboard {

@@ -280,9 +280,7 @@ export class DailyWordSelector implements IDailyWordSelector {
     const newDate = this.getLocalDateString()
     const hasChanged = this.currentDate !== newDate
     
-    if (hasChanged && this.currentDate) {
-      console.log(`Date changed from ${this.currentDate} to ${newDate}`)
-    }
+
     
     return hasChanged
   }
