@@ -3,14 +3,19 @@
   background-color: #121212;
   width: 100vw;
   height: 100vh;
-  /* display: flex; */
+  display: flex;
+  flex-direction: column;
   color: white;
+  overflow: hidden;
 }
 
 body {
   padding: 0%;
   margin: 0;
-  /* NOTE: investigate body-scroll-lock if this is insufficient */
+  overflow: hidden;
+}
+
+html {
   overflow: hidden;
 }
 
@@ -18,7 +23,6 @@ nav {
   height: 3.75em;
   width: 100vw;
   margin: auto;
-  border-bottom: 2px solid lightgrey;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -64,31 +68,171 @@ nav h1 {
 }
 
 @media (max-width: 600px) {
+  nav {
+    height: 3rem;
+  }
+  
   nav h1 {
-    font-size: 36px;
+    font-size: 28px;
   }
   
   .nav-stats-button {
-    right: 15px;
-    padding: 6px 10px;
+    right: 10px;
+    padding: 4px 8px;
+    font-size: 1em;
+  }
+  
+  .game {
+    padding: 0.5rem 0.5rem 0 0.5rem;
+    gap: 0.5rem;
+  }
+  
+  .board {
+    width: min(18em, 95vw);
+  }
+  
+  .keyboard {
+    width: min(40em, 98vw);
+    margin-bottom: 2.5rem;
+  }
+  
+  .key {
+    width: 35px;
+    height: 50px;
+    margin: 0.1em;
     font-size: 1.1em;
+  }
+  
+  #big {
+    width: 90px;
+  }
+  
+  .letter-container {
+    font-size: 1.8em;
+    margin-right: 0.2em;
+    margin-bottom: 0.2em;
+  }
+}
+
+@media (max-width: 480px) {
+  nav {
+    height: 2.5rem;
+  }
+  
+  nav h1 {
+    font-size: 24px;
+  }
+  
+  .nav-stats-button {
+    right: 8px;
+    padding: 3px 6px;
+    font-size: 0.9em;
+  }
+  
+  .game {
+    padding: 0.25rem 0.25rem 0 0.25rem;
+    gap: 0.25rem;
+  }
+  
+  .board {
+    width: min(16em, 98vw);
+  }
+  
+  .keyboard {
+    width: min(36em, 99vw);
+    margin-bottom: 2rem;
+  }
+  
+  .key {
+    width: 28px;
+    height: 42px;
+    margin: 0.08em;
+    font-size: 1em;
+  }
+  
+  #big {
+    width: 70px;
+  }
+  
+  .letter-container {
+    font-size: 1.5em;
+    margin-right: 0.15em;
+    margin-bottom: 0.15em;
+  }
+}
+
+@media (max-height: 700px) {
+  nav {
+    height: 2.5rem;
+  }
+  
+  nav h1 {
+    font-size: 24px;
+  }
+  
+  .game {
+    padding: 0.25rem 0.25rem 0 0.25rem;
+    gap: 0.25rem;
+  }
+  
+  .keyboard {
+    margin-bottom: 1.5rem;
+  }
+  
+  .key {
+    height: 45px;
+  }
+  
+  .letter-container {
+    font-size: 1.6em;
+  }
+}
+
+@media (max-height: 600px) {
+  nav {
+    height: 2rem;
+  }
+  
+  nav h1 {
+    font-size: 20px;
+  }
+  
+  .game {
+    padding: 0.1rem 0.1rem 0 0.1rem;
+    gap: 0.1rem;
+  }
+  
+  .keyboard {
+    margin-bottom: 1rem;
+  }
+  
+  .key {
+    height: 38px;
+    font-size: 0.9em;
+  }
+  
+  .letter-container {
+    font-size: 1.4em;
   }
 }
 .game {
-  /* width: 100vw; */
-  /* height: calc(100vh - 170px); */
+  flex: 1;
   display: flex;
   align-items: center;
-  padding-top: 50px;
+  justify-content: space-between;
   flex-direction: column;
+  padding: 1rem 1rem 0 1rem;
+  overflow: hidden;
+  min-height: 0;
+  gap: 1rem;
 }
 
 .board {
-  width: 20em;
-  height: 22em;
-  border: 0px solid black;
+  width: min(20em, 90vw);
+  height: auto;
   display: flex;
   flex-direction: column;
+  margin-bottom: 1rem;
 }
 
 .row {
@@ -138,9 +282,10 @@ nav h1 {
 }
 
 .keyboard {
-  width: 43em;
-  height: 18em;
-  margin-top: 2em;
+  width: min(43em, 95vw);
+  height: auto;
+  margin-top: auto;
+  margin-bottom: 3rem;
 }
 
 .line1 {
@@ -200,6 +345,8 @@ nav h1 {
   z-index: 1000;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
   animation: slideDown 0.3s ease-out;
+  max-width: 100vw;
+  overflow: hidden;
 }
 
 .notification-content {
@@ -207,8 +354,9 @@ nav h1 {
   align-items: center;
   justify-content: space-between;
   padding: 12px 20px;
-  max-width: 600px;
+  max-width: min(600px, 100vw);
   margin: 0 auto;
+  box-sizing: border-box;
 }
 
 .notification-message {
@@ -853,5 +1001,51 @@ nav h1 {
   
   .recent-games {
     justify-content: center;
+  }
+}/
+* Mobile notification adjustments */
+@media (max-width: 600px) {
+  .notification-content {
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+  
+  .notification-message {
+    font-size: 14px;
+  }
+  
+  .notification-dismiss {
+    font-size: 20px;
+    width: 24px;
+    height: 24px;
+    margin-left: 10px;
+  }
+  
+  .notification-retry {
+    padding: 4px 8px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .notification-content {
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+  
+  .notification-message {
+    font-size: 12px;
+  }
+  
+  .notification-dismiss {
+    font-size: 18px;
+    width: 20px;
+    height: 20px;
+    margin-left: 8px;
+  }
+  
+  .notification-retry {
+    padding: 3px 6px;
+    font-size: 11px;
   }
 }
