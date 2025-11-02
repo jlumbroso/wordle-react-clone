@@ -8,8 +8,8 @@ function GameOver() {
   const { gameOver, currAttempt, correctWord } = React.useContext(AppContext)
   const [showStatistics, setShowStatistics] = useState(false)
   
-  // Get current date for display
-  const currentDate = new Date().toLocaleDateString('en-US', strings.dateFormat)
+  // Get current date for display in Afrikaans
+  const currentDate = new Date().toLocaleDateString('af-ZA', strings.dateFormat)
 
   // Record game completion in statistics when component mounts
   useEffect(() => {

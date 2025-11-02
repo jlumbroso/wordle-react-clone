@@ -484,4 +484,586 @@ nav h1 {
     margin: 1px;
     font-size: 0.9em;
   }
+}/* Inval
+id Word Toast */
+.invalid-word-toast {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #3a393c;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  z-index: 1001;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  animation: toastFadeIn 0.3s ease-out;
+  border: 2px solid #555;
+}
+
+@keyframes toastFadeIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* Vibration Animation for Invalid Words */
+.row.vibrating {
+  animation: vibrate 0.5s ease-in-out;
+}
+
+@keyframes vibrate {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-8px); }
+  20%, 40%, 60%, 80% { transform: translateX(8px); }
+}
+
+/* Statistics Component Styles */
+.statistics-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.statistics-modal {
+  background-color: #1a1a1a;
+  border-radius: 12px;
+  border: 2px solid #528d4e;
+  max-width: 500px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.statistics-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid #333;
+}
+
+.statistics-header h2 {
+  color: #528d4e;
+  font-size: 1.8em;
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: bold;
+}
+
+.close-button {
+  background: none;
+  border: none;
+  color: #888;
+  font-size: 28px;
+  cursor: pointer;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+.close-button:hover {
+  color: white;
+  background-color: #333;
+}
+
+.statistics-content {
+  padding: 20px 24px 24px;
+}
+
+.stats-section {
+  margin-bottom: 2em;
+}
+
+.stats-section:last-child {
+  margin-bottom: 0;
+}
+
+.stats-section h3 {
+  color: white;
+  font-size: 1.3em;
+  margin: 0 0 1em 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 600;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 1em;
+}
+
+.stat-item {
+  text-align: center;
+  padding: 12px 8px;
+  background-color: #2a2a2a;
+  border-radius: 8px;
+  border: 1px solid #444;
+}
+
+.stat-number {
+  color: #528d4e;
+  font-size: 2em;
+  font-weight: bold;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.stat-label {
+  color: #b0b0b0;
+  font-size: 0.85em;
+  font-family: Arial, Helvetica, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.guess-distribution {
+  margin-bottom: 1em;
+}
+
+.distribution-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.attempt-number {
+  color: white;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: bold;
+  width: 20px;
+  text-align: center;
+  margin-right: 12px;
+}
+
+.distribution-bar {
+  flex: 1;
+  height: 24px;
+  background-color: #333;
+  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+}
+
+.distribution-fill {
+  height: 100%;
+  background-color: #528d4e;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 8px;
+  min-width: 24px;
+  transition: width 0.3s ease;
+}
+
+.count-label {
+  color: white;
+  font-size: 0.8em;
+  font-weight: bold;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.average-guesses {
+  color: #b0b0b0;
+  font-size: 0.9em;
+  font-family: Arial, Helvetica, sans-serif;
+  text-align: center;
+  margin: 0;
+  font-style: italic;
+}
+
+.recent-games {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.recent-game {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 12px;
+  background-color: #2a2a2a;
+  border-radius: 6px;
+  border: 1px solid #444;
+  min-width: 60px;
+}
+
+.game-date {
+  color: #b0b0b0;
+  font-size: 0.75em;
+  font-family: Arial, Helvetica, sans-serif;
+  margin-bottom: 4px;
+}
+
+.game-result {
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: bold;
+  font-size: 0.9em;
+}
+
+.game-result.won {
+  color: #528d4e;
+}
+
+.game-result.lost {
+  color: #b49f39;
+}
+
+.no-games-message {
+  text-align: center;
+  padding: 2em 1em;
+  color: #888;
+}
+
+.no-games-message p {
+  margin: 0.5em 0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.no-games-message p:first-child {
+  font-size: 1.2em;
+  color: #b0b0b0;
+}
+
+/* Responsive adjustments for statistics */
+@media (max-width: 600px) {
+  .statistics-modal {
+    margin: 10px;
+    max-height: 95vh;
+  }
+  
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  
+  .stat-number {
+    font-size: 1.6em;
+  }
+  
+  .stat-label {
+    font-size: 0.8em;
+  }
+  
+  .statistics-header {
+    padding: 16px 20px 12px;
+  }
+  
+  .statistics-content {
+    padding: 16px 20px 20px;
+  }
+  
+  .recent-games {
+    justify-content: center;
+  }
+}/*
+ Notification Banner Styles */
+.notification-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background-color: #528d4e;
+  color: white;
+  z-index: 1000;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  animation: slideDown 0.3s ease-out;
+  max-width: 100vw;
+  overflow: hidden;
+}
+
+.notification-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  max-width: min(600px, 100vw);
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.notification-message {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  flex: 1;
+  text-align: center;
+}
+
+.notification-dismiss {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 0;
+  margin-left: 15px;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background-color 0.2s ease;
+}
+
+.notification-dismiss:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.notification-dismiss:focus {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.notification-error {
+  background-color: #d32f2f;
+}
+
+.notification-success {
+  background-color: #528d4e;
+}
+
+.notification-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.notification-retry {
+  background-color: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.notification-retry:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.notification-retry:focus {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+
+/* Mobile notification adjustments */
+@media (max-width: 600px) {
+  .notification-content {
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+  
+  .notification-message {
+    font-size: 14px;
+  }
+  
+  .notification-dismiss {
+    font-size: 20px;
+    width: 24px;
+    height: 24px;
+    margin-left: 10px;
+  }
+  
+  .notification-retry {
+    padding: 4px 8px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .notification-content {
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+  
+  .notification-message {
+    font-size: 12px;
+  }
+  
+  .notification-dismiss {
+    font-size: 18px;
+    width: 20px;
+    height: 20px;
+    margin-left: 8px;
+  }
+  
+  .notification-retry {
+    padding: 3px 6px;
+    font-size: 11px;
+  }
+}/* 
+GameOver Component Styles */
+.gameOver {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1em 2em;
+  max-width: 500px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.game-completion-header {
+  margin-bottom: 1em;
+}
+
+.game-completion-header h2 {
+  color: #528d4e;
+  font-size: 2.2em;
+  margin: 0 0 0.5em 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: bold;
+}
+
+.completion-date {
+  color: #b0b0b0;
+  font-size: 1.1em;
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.game-result {
+  margin-bottom: 1.5em;
+}
+
+.success-message {
+  color: #528d4e;
+  font-size: 1.8em;
+  margin: 0 0 0.5em 0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.failure-message {
+  color: #b49f39;
+  font-size: 1.8em;
+  margin: 0 0 0.5em 0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.game-result p {
+  color: white;
+  font-size: 1.2em;
+  margin: 0.5em 0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.correct-word-display {
+  margin: 1.5em 0;
+  padding: 1em;
+  background-color: #2a2a2a;
+  border-radius: 10px;
+  border: 2px solid #528d4e;
+}
+
+.correct-word-display h1 {
+  color: white;
+  font-size: 1.5em;
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.word-highlight {
+  color: #528d4e;
+  font-weight: bold;
+  font-size: 1.2em;
+  letter-spacing: 0.1em;
+}
+
+.game-actions {
+  margin: 1.5em 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.daily-game-info {
+  border-top: 1px solid #444;
+  padding-top: 1.5em;
+  margin-top: 1em;
+}
+
+.next-game-info {
+  color: #b49f39;
+  font-size: 1.1em;
+  margin: 0 0 0.8em 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 500;
+}
+
+.game-rules-reminder {
+  color: #888;
+  font-size: 0.95em;
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-style: italic;
+}
+
+/* Responsive adjustments for GameOver */
+@media (max-width: 600px) {
+  .gameOver {
+    padding: 1.5em 1em;
+  }
+  
+  .game-completion-header h2 {
+    font-size: 1.8em;
+  }
+  
+  .success-message,
+  .failure-message {
+    font-size: 1.5em;
+  }
+  
+  .correct-word-display h1 {
+    font-size: 1.3em;
+  }
+  
+  .word-highlight {
+    font-size: 1.1em;
+  }
 }
