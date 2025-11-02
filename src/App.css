@@ -1,3 +1,22 @@
+/* Global box-sizing and mobile fixes */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  overflow: hidden;
+  -webkit-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+}
+
+body {
+  padding: 0%;
+  margin: 0;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
 .App {
   text-align: center;
   background-color: #121212;
@@ -7,16 +26,7 @@
   flex-direction: column;
   color: white;
   overflow: hidden;
-}
-
-body {
-  padding: 0%;
-  margin: 0;
-  overflow: hidden;
-}
-
-html {
-  overflow: hidden;
+  max-width: 100%;
 }
 
 nav {
@@ -93,7 +103,10 @@ nav h1 {
   
   .keyboard {
     width: min(40em, 98vw);
+    max-width: 100vw;
     margin-bottom: 2.5rem;
+    box-sizing: border-box;
+    overflow: hidden;
   }
   
   .key {
@@ -139,8 +152,11 @@ nav h1 {
   }
   
   .keyboard {
-    width: min(36em, 99vw);
+    width: min(36em, 95vw);
+    max-width: 100vw;
     margin-bottom: 2rem;
+    box-sizing: border-box;
+    overflow: hidden;
   }
   
   .key {
@@ -283,18 +299,23 @@ nav h1 {
 
 .keyboard {
   width: min(43em, 95vw);
+  max-width: 100vw;
   height: auto;
   margin-top: auto;
   margin-bottom: 3rem;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
 .line1 {
   flex: 33%;
   display: flex;
   flex-direction: row;
-  display: flex;
   justify-content: center;
   margin: 5px;
+  max-width: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
 }
 .line2 {
   flex: 33%;
@@ -302,6 +323,9 @@ nav h1 {
   flex-direction: row;
   justify-content: center;
   margin: 5px;
+  max-width: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
 }
 .line3 {
   flex: 33%;
@@ -309,6 +333,9 @@ nav h1 {
   flex-direction: row;
   justify-content: center;
   margin: 0.1em;
+  max-width: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
 }
 
 .key {
