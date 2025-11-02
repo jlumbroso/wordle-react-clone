@@ -943,67 +943,67 @@ GameOver Component Styles */
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 1em 2em;
+  padding: 0.5em 2em;
   max-width: 500px;
   margin: 0 auto;
   text-align: center;
 }
 
 .game-completion-header {
-  margin-bottom: 1em;
+  margin-bottom: 0.5em;
 }
 
 .game-completion-header h2 {
   color: #528d4e;
-  font-size: 2.2em;
-  margin: 0 0 0.5em 0;
+  font-size: 1.4em;
+  margin: 0 0 0.2em 0;
   font-family: Arial, Helvetica, sans-serif;
   font-weight: bold;
 }
 
 .completion-date {
   color: #b0b0b0;
-  font-size: 1.1em;
+  font-size: 0.9em;
   margin: 0;
   font-family: Arial, Helvetica, sans-serif;
 }
 
 .game-result {
-  margin-bottom: 1.5em;
+  margin-bottom: 0.6em;
 }
 
 .success-message {
   color: #528d4e;
-  font-size: 1.8em;
-  margin: 0 0 0.5em 0;
+  font-size: 1.2em;
+  margin: 0 0 0.2em 0;
   font-family: Arial, Helvetica, sans-serif;
 }
 
 .failure-message {
   color: #b49f39;
-  font-size: 1.8em;
-  margin: 0 0 0.5em 0;
+  font-size: 1.2em;
+  margin: 0 0 0.2em 0;
   font-family: Arial, Helvetica, sans-serif;
 }
 
 .game-result p {
   color: white;
-  font-size: 1.2em;
-  margin: 0.5em 0;
+  font-size: 1em;
+  margin: 0.2em 0;
   font-family: Arial, Helvetica, sans-serif;
 }
 
 .correct-word-display {
-  margin: 1.5em 0;
-  padding: 1em;
+  margin: 0.6em 0;
+  padding: 0.6em;
   background-color: #2a2a2a;
-  border-radius: 10px;
+  border-radius: 8px;
   border: 2px solid #528d4e;
 }
 
 .correct-word-display h1 {
   color: white;
-  font-size: 1.5em;
+  font-size: 1.1em;
   margin: 0;
   font-family: Arial, Helvetica, sans-serif;
 }
@@ -1011,12 +1011,12 @@ GameOver Component Styles */
 .word-highlight {
   color: #528d4e;
   font-weight: bold;
-  font-size: 1.2em;
-  letter-spacing: 0.1em;
+  font-size: 1em;
+  letter-spacing: 0.05em;
 }
 
 .game-actions {
-  margin: 1.5em 0;
+  margin: 0.6em 0;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -1024,21 +1024,21 @@ GameOver Component Styles */
 
 .daily-game-info {
   border-top: 1px solid #444;
-  padding-top: 1.5em;
-  margin-top: 1em;
+  padding-top: 0.6em;
+  margin-top: 0.5em;
 }
 
 .next-game-info {
   color: #b49f39;
-  font-size: 1.1em;
-  margin: 0 0 0.8em 0;
+  font-size: 0.9em;
+  margin: 0 0 0.3em 0;
   font-family: Arial, Helvetica, sans-serif;
   font-weight: 500;
 }
 
 .game-rules-reminder {
   color: #888;
-  font-size: 0.95em;
+  font-size: 0.8em;
   margin: 0;
   font-family: Arial, Helvetica, sans-serif;
   font-style: italic;
@@ -1047,23 +1047,23 @@ GameOver Component Styles */
 /* Responsive adjustments for GameOver */
 @media (max-width: 600px) {
   .gameOver {
-    padding: 1.5em 1em;
+    padding: 0.5em 1em;
   }
   
   .game-completion-header h2 {
-    font-size: 1.8em;
+    font-size: 1.3em;
   }
   
   .success-message,
   .failure-message {
-    font-size: 1.5em;
+    font-size: 1.1em;
   }
   
   .correct-word-display h1 {
-    font-size: 1.3em;
+    font-size: 1em;
   }
   
   .word-highlight {
-    font-size: 1.1em;
+    font-size: 0.95em;
   }
 }
