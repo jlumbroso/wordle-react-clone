@@ -23,12 +23,12 @@ app.use(express.static(join(__dirname, 'build'), {
   etag: false
 }));
 
-// Database connection
-let connection = null;
+// Database connection pool
+let pool = null;
 
-async function getConnection() {
-  if (connection) {
-    return connection;
+function getPool() {
+  if (pool) {
+    return pool;
   }
 
   // Parse Upsun database relationship
@@ -44,7 +44,13 @@ async function getConnection() {
       port: dbConfig.port,
       user: dbConfig.username,
       password: dbConfig.password,
-      database: dbConfig.path
+      database: dbConfig.path,
+      waitForConnections: true,
+      connectionLimit: 10,
+      queueLimit: 0,
+      acquireTimeout: 60000,
+      timeout: 60000,
+      reconnect: true
     };
   } else {
     // Fallback for local development
@@ -53,12 +59,29 @@ async function getConnection() {
       port: parseInt(process.env.DB_PORT || '3306'),
       user: process.env.DB_USER || 'root',
       password: process.env.DB_PASSWORD || '',
-      database: process.env.DB_NAME || 'wordle'
+      database: process.env.DB_NAME || 'wordle',
+      waitForConnections: true,
+      connectionLimit: 10,
+      queueLimit: 0,
+      acquireTimeout: 60000,
+      timeout: 60000,
+      reconnect: true
     };
   }
 
-  connection = await mysql.createConnection(config);
-  return connection;
+  pool = mysql.createPool(config);
+  return pool;
+}
+
+async function executeQuery(query, params = []) {
+  const poolConnection = getPool();
+  try {
+    const [rows] = await poolConnection.execute(query, params);
+    return rows;
+  } catch (error) {
+    console.error('Database query error:', error);
+    throw error;
+  }
 }
 
 // Load word lists for mnemonic generation
@@ -120,9 +143,8 @@ app.post('/api/user/create', async (req, res) => {
   try {
     const userId = randomUUID();
     const mnemonic = twoWordMnemonic(userId);
-    const conn = await getConnection();
     
-    await conn.execute(
+    await executeQuery(
       'INSERT INTO users (id, mnemonic) VALUES (?, ?)',
       [userId, mnemonic]
     );
@@ -144,9 +166,8 @@ app.post('/api/user/create', async (req, res) => {
 app.get('/api/user/:userId', async (req, res) => {
   try {
     const { userId } = req.params;
-    const conn = await getConnection();
     
-    const [rows] = await conn.execute(
+    const rows = await executeQuery(
       'SELECT * FROM users WHERE id = ?',
       [userId]
     );
@@ -173,17 +194,21 @@ app.post('/api/game/submit', async (req, res) => {
       });
     }
     
-    const conn = await getConnection();
-    
-    // Verify user exists
-    const [userRows] = await conn.execute('SELECT id FROM users WHERE id = ?', [userId]);
+    // Check if user exists, if not recreate them
+    const userRows = await executeQuery('SELECT id FROM users WHERE id = ?', [userId]);
     if (userRows.length === 0) {
-      return res.status(404).json({ success: false, error: 'User not found' });
+      // User record was deleted, recreate it with the same userId
+      const mnemonic = twoWordMnemonic(userId);
+      await executeQuery(
+        'INSERT INTO users (id, mnemonic) VALUES (?, ?)',
+        [userId, mnemonic]
+      );
+      console.log(`Recreated user record for userId: ${userId}`);
     }
     
     const attemptWordsString = Array.isArray(attemptWords) ? attemptWords.join(',') : attemptWords;
     
-    const [result] = await conn.execute(
+    const result = await executeQuery(
       'INSERT INTO game_submissions (user_id, word_submitted, attempts_count, attempt_words) VALUES (?, ?, ?, ?)',
       [userId, wordSubmitted, attemptsCount, attemptWordsString]
     );
@@ -198,9 +223,8 @@ app.post('/api/game/submit', async (req, res) => {
 app.get('/api/user/:userId/history', async (req, res) => {
   try {
     const { userId } = req.params;
-    const conn = await getConnection();
     
-    const [rows] = await conn.execute(
+    const rows = await executeQuery(
       'SELECT * FROM game_submissions WHERE user_id = ? ORDER BY submission_date DESC',
       [userId]
     );
@@ -224,4 +248,21 @@ app.get('*', (req, res) => {
 
 app.listen(port, () => {
   console.log(`Server running on port ${port}`);
+});
+
+// Graceful shutdown
+process.on('SIGINT', async () => {
+  console.log('Shutting down gracefully...');
+  if (pool) {
+    await pool.end();
+  }
+  process.exit(0);
+});
+
+process.on('SIGTERM', async () => {
+  console.log('Shutting down gracefully...');
+  if (pool) {
+    await pool.end();
+  }
+  process.exit(0);
 });
