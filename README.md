@@ -266,3 +266,52 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - **Styling**: CSS3 with animations and transitions
 - **Storage**: localStorage for game state persistence
 - **Deployment**: GitHub Pages with automated CI/CD
+
+## 🗄️ Database Features
+
+### User Management
+- **Unique User IDs**: Automatically generated UUID for each player
+- **Mnemonic Identifiers**: Human-readable two-word mnemonics (e.g., "CleverCat") generated from user IDs
+- **Persistent User Sessions**: User data stored across browser sessions
+
+### Game Analytics
+- **Game Submission Tracking**: Every completed game is recorded with:
+  - Target word
+  - Number of attempts
+  - All guessed words
+  - Completion timestamp
+- **User History**: Complete game history accessible via API
+- **Statistics Integration**: Database submissions complement local statistics
+
+### Technical Implementation
+- **MariaDB Backend**: Robust database service on Upsun platform
+- **Express.js API**: RESTful endpoints for user and game data
+- **Automatic Database Setup**: SQL schema deployed via Upsun hooks
+- **Error Handling**: Graceful fallbacks when database is unavailable
+
+### API Endpoints
+- `POST /api/user/create` - Create new user with mnemonic
+- `GET /api/user/:userId` - Retrieve user information
+- `POST /api/game/submit` - Submit completed game data
+- `GET /api/user/:userId/history` - Get user's game history
+
+### Database Schema
+```sql
+-- Users table with mnemonic identifiers
+CREATE TABLE users (
+    id VARCHAR(36) PRIMARY KEY,
+    mnemonic VARCHAR(100) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Game submissions with detailed attempt tracking
+CREATE TABLE game_submissions (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id VARCHAR(36) NOT NULL,
+    word_submitted VARCHAR(10) NOT NULL,
+    submission_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    attempts_count INT NOT NULL,
+    attempt_words TEXT NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES users(id)
+);
+```

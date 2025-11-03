@@ -27,6 +27,7 @@ import Fireworks from "./components/Fireworks"
 import CongratulationsToast from "./components/CongratulationsToast"
 import { getRandomCongratulationMessage } from "./congratulationsMessages"
 import strings from "./strings"
+import { useUser } from "./hooks/useUser"
 
 export interface IWordleGameContext {
   board: string[][]
@@ -97,6 +98,9 @@ function App() {
   const [showFireworks, setShowFireworks] = useState(false)
   const [congratulationsMessage, setCongratulationsMessage] = useState("")
   const [showCongratulations, setShowCongratulations] = useState(false)
+  
+  // User management
+  const { user, loading: userLoading, submitGameResult } = useUser()
   
   // Refs to store timeout IDs for cleanup
   const vibrationTimeoutRef = useRef<NodeJS.Timeout | null>(null)
@@ -568,6 +572,17 @@ function App() {
         // Record statistics if game is completed
         if (isGameOver) {
           StatisticsManager.recordGameCompletion(isGameWon, nextAttemptCount, guesses)
+          
+          // Submit game result to database
+          if (user && submitGameResult) {
+            submitGameResult(correctWord, nextAttemptCount, guesses)
+              .then(() => {
+                console.log('Game result submitted to database successfully')
+              })
+              .catch((error) => {
+                console.error('Failed to submit game result to database:', error)
+              })
+          }
         }
       } catch (error) {
         console.error('Error saving game state:', error)
@@ -590,13 +605,20 @@ function App() {
       <nav>
         <div className="nav-content">
           <h1>{strings.appTitle}</h1>
-          <button 
-            className="nav-stats-button"
-            onClick={handleShowStatistics}
-            aria-label={strings.a11y.viewStatistics}
-          >
-            {strings.viewStatistics}
-          </button>
+          <div className="nav-right">
+            {user && !userLoading && (
+              <span className="user-mnemonic" title={`User ID: ${user.id}`}>
+                {user.mnemonic}
+              </span>
+            )}
+            <button 
+              className="nav-stats-button"
+              onClick={handleShowStatistics}
+              aria-label={strings.a11y.viewStatistics}
+            >
+              {strings.viewStatistics}
+            </button>
+          </div>
         </div>
       </nav>
       

@@ -4,13 +4,22 @@ applications:
 
         container_profile: HIGH_MEMORY
 
+        relationships:
+            database: "database:mysql"
+
         hooks:
             build: |
                 npm run build
+            deploy: |
+                mysql -h database.internal main < sql/create_table_users.sql
 
         web:
             commands:
                 start: npm run start
+
+services:
+    database:
+        type: mariadb:11.4
 
 routes:
     https://{default}/:
