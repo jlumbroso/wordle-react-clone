@@ -16,14 +16,12 @@ html {
 body {
   padding: 0;
   margin: 0;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  height: 100%;
+  min-height: 100%;
   width: 100%;
-  position: fixed;
-  top: 0;
-  left: 0;
   background-color: #121212;
 }
 
@@ -31,11 +29,11 @@ body {
   text-align: center;
   background-color: #121212;
   width: 100%;
-  height: 100%;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
   color: white;
-  overflow: hidden;
+  overflow-x: hidden;
   position: relative;
 }
 
@@ -95,7 +93,8 @@ nav h1 {
   justify-content: space-between;
   flex-direction: column;
   padding: 1rem 1rem 0 1rem;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   min-height: 0;
   gap: 1rem;
 }
