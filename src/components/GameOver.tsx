@@ -3,10 +3,12 @@ import { AppContext } from "../App"
 import { StatisticsManager } from "../statisticsManager"
 import Statistics from "./Statistics"
 import strings from "../strings"
+import { generateShareText, shareContent, isMobileDevice } from "../utils/shareUtils"
 
 function GameOver() {
-  const { gameOver, currAttempt, correctWord } = React.useContext(AppContext)
+  const { gameOver, currAttempt, correctWord, board, boardStatus } = React.useContext(AppContext)
   const [showStatistics, setShowStatistics] = useState(false)
+  const [showShareToast, setShowShareToast] = useState(false)
   
   // Get current date for display in Afrikaans
   const currentDate = new Date().toLocaleDateString('af-ZA', strings.dateFormat)
@@ -37,6 +39,27 @@ function GameOver() {
     setShowStatistics(false)
   }
 
+  const handleShare = async () => {
+    try {
+      const shareText = generateShareText(
+        board,
+        boardStatus,
+        currAttempt.attempt,
+        gameOver.guessedWord
+      )
+      
+      await shareContent(shareText)
+      
+      // Show toast only on desktop (mobile will show native share dialog)
+      if (!isMobileDevice()) {
+        setShowShareToast(true)
+        setTimeout(() => setShowShareToast(false), 3000)
+      }
+    } catch (error) {
+      console.error('Failed to share:', error)
+    }
+  }
+
   return (
     <>
       <div className="gameOver">
@@ -65,6 +88,14 @@ function GameOver() {
 
         <div className="game-actions">
           <button 
+            className="share-button"
+            onClick={handleShare}
+            aria-label="Deel jou resultaat"
+          >
+            Deel
+          </button>
+          
+          <button 
             className="stats-button"
             onClick={handleShowStatistics}
             aria-label={strings.a11y.viewStatistics}
@@ -87,6 +118,13 @@ function GameOver() {
         isVisible={showStatistics}
         onClose={handleCloseStatistics}
       />
+      
+      {/* Share toast for desktop */}
+      {showShareToast && (
+        <div className="share-toast">
+          In jou knipbord
+        </div>
+      )}
     </>
   )
 }

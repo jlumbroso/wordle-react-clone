@@ -53,16 +53,9 @@ nav {
 .nav-content {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   position: relative;
   width: 100%;
-  padding: 0 20px;
-}
-
-.nav-right {
-  display: flex;
-  align-items: center;
-  gap: 15px;
 }
 
 nav h1 {
@@ -72,18 +65,9 @@ nav h1 {
   font-size: 45px;
 }
 
-.user-mnemonic {
-  font-family: 'Courier New', monospace;
-  font-size: 1.1em;
-  color: #a0a0a0;
-  background-color: #2a2a2a;
-  padding: 6px 10px;
-  border-radius: 4px;
-  border: 1px solid #444;
-  cursor: help;
-}
-
 .nav-stats-button {
+  position: absolute;
+  right: 20px;
   background: none;
   border: 2px solid #528d4e;
   color: #528d4e;
@@ -1080,6 +1064,56 @@ GameOver Component Styles */
   display: flex;
   justify-content: center;
   align-items: center;
+  gap: 1em;
+}
+
+.share-button,
+.stats-button {
+  background: none;
+  border: 2px solid #528d4e;
+  color: #528d4e;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.share-button:hover,
+.stats-button:hover {
+  background-color: #528d4e;
+  color: white;
+}
+
+.share-button:focus,
+.stats-button:focus {
+  outline: 2px solid #528d4e;
+  outline-offset: 2px;
+}
+
+.share-toast {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #333;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 1em;
+  font-weight: 500;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  animation: fadeInOut 3s ease-in-out;
+}
+
+@keyframes fadeInOut {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
+  15% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  85% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
 }
 
 .daily-game-info {
@@ -1112,6 +1146,18 @@ GameOver Component Styles */
   
   .game-completion-header h2 {
     font-size: 1.3em;
+  }
+  
+  .game-actions {
+    flex-direction: column;
+    gap: 0.8em;
+  }
+  
+  .share-button,
+  .stats-button {
+    width: 100%;
+    max-width: 200px;
+    padding: 12px 16px;
   }
   
   .success-message,

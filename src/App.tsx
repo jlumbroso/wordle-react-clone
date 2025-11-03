@@ -605,20 +605,13 @@ function App() {
       <nav>
         <div className="nav-content">
           <h1>{strings.appTitle}</h1>
-          <div className="nav-right">
-            {user && !userLoading && (
-              <span className="user-mnemonic" title={`User ID: ${user.id}`}>
-                {user.mnemonic}
-              </span>
-            )}
-            <button 
-              className="nav-stats-button"
-              onClick={handleShowStatistics}
-              aria-label={strings.a11y.viewStatistics}
-            >
-              {strings.viewStatistics}
-            </button>
-          </div>
+          <button 
+            className="nav-stats-button"
+            onClick={handleShowStatistics}
+            aria-label={strings.a11y.viewStatistics}
+          >
+            {strings.viewStatistics}
+          </button>
         </div>
       </nav>
       
