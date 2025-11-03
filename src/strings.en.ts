@@ -27,7 +27,7 @@ export interface IStrings {
   wordBankUsingEmbedded: (count: number) => string
   
   // Game Over Messages
-  dailyWortelComplete: string
+  dailyWordelComplete: string
   congratulations: string
   solvedInAttempts: (attempts: number) => string
   betterLuckTomorrow: string
@@ -87,7 +87,7 @@ export interface IStrings {
 // English strings (backup)
 export const englishStrings: IStrings = {
   // App Title and Navigation
-  appTitle: "Wortel 🥕",
+  appTitle: "Woordel 🌶️",
   viewStatistics: "📊",
   dismissNotification: "×",
   retry: "Retry",
@@ -112,10 +112,10 @@ export const englishStrings: IStrings = {
     `Using embedded word list with ${count} words (file loading failed)`,
   
   // Game Over Messages
-  dailyWortelComplete: "Daily Wortel Complete!",
+  dailyWordelComplete: "Daily Woordel Complete!",
   congratulations: "🎉 Congratulations!",
   solvedInAttempts: (attempts: number) => 
-    `You solved today's Wortel in ${attempts} attempt${attempts !== 1 ? 's' : ''}!`,
+    `You solved today's Woordel in ${attempts} attempt${attempts !== 1 ? 's' : ''}!`,
   betterLuckTomorrow: "Better luck tomorrow!",
   youllGetNextOne: "You'll get the next one!",
   todaysWord: "Today's word:",
@@ -134,7 +134,7 @@ export const englishStrings: IStrings = {
   recentGames: "Recent Games",
   lastSevenDays: "Last 7 Days",
   noGamesPlayed: "No games played yet!",
-  completeFirstGame: "Complete your first daily Wortel to see statistics.",
+  completeFirstGame: "Complete your first daily Woordel to see statistics.",
   closeStatistics: "Statistics",
   
   // Keyboard

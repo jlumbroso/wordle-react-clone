@@ -64,7 +64,7 @@ function GameOver() {
     <>
       <div className="gameOver">
         <div className="game-completion-header">
-          <h2>{strings.dailyWortelComplete}</h2>
+          <h2>{strings.dailyWordelComplete}</h2>
           <p className="completion-date">{currentDate}</p>
         </div>
         

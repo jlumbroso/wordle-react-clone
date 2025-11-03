@@ -8,7 +8,7 @@ import { IStrings } from './strings'
 // Afrikaans translations
 export const afrikaansStrings: IStrings = {
   // App Title and Navigation
-  appTitle: "Wortel 🥕",
+  appTitle: "Woordel 🌶️",
   viewStatistics: "📊",
   dismissNotification: "×",
   retry: "Probeer weer",
@@ -33,10 +33,10 @@ export const afrikaansStrings: IStrings = {
     `Gebruik ingebedde woordlys met ${count} woorde (lêerlaai het gefaal)`,
 
   // Game Over Messages
-  dailyWortelComplete: "Daaglikse Wortel Voltooi!",
+  dailyWordelComplete: "Daaglikse Woordel Voltooi!",
   congratulations: "🎉 Geluk!",
   solvedInAttempts: (attempts: number) =>
-    `Jy het vandag se Wortel in ${attempts} poging${attempts !== 1 ? 's' : ''} opgelos!`,
+    `Jy het vandag se Woordel in ${attempts} poging${attempts !== 1 ? 's' : ''} opgelos!`,
   betterLuckTomorrow: "Probeer môre weer!",
   youllGetNextOne: "Jy sal die volgende een kry!",
   todaysWord: "Vandag se woord:",
@@ -55,7 +55,7 @@ export const afrikaansStrings: IStrings = {
   recentGames: "Onlangse Speletjies",
   lastSevenDays: "Laaste 7 Dae",
   noGamesPlayed: "Nog geen speletjies gespeel nie!",
-  completeFirstGame: "Voltooi jou eerste daaglikse Wortel om statistieke te sien.",
+  completeFirstGame: "Voltooi jou eerste daaglikse Woordel om statistieke te sien.",
   closeStatistics: "Statistieke",
 
   // Keyboard

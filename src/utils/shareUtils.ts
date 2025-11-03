@@ -9,7 +9,7 @@ export function generateShareText(
   const currentDate = new Date().toLocaleDateString('en-CA') // YYYY-MM-DD format
   
   // Generate the header
-  let shareText = `Wortel ${currentDate}\n\n`
+  let shareText = `Woordel ${currentDate}\n\n`
   
   // Generate emoji grid for completed attempts
   for (let i = 0; i < attempts; i++) {

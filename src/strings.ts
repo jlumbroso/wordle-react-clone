@@ -27,7 +27,7 @@ export interface IStrings {
   wordBankUsingEmbedded: (count: number) => string
   
   // Game Over Messages
-  dailyWortelComplete: string
+  dailyWordelComplete: string
   congratulations: string
   solvedInAttempts: (attempts: number) => string
   betterLuckTomorrow: string
@@ -87,7 +87,7 @@ export interface IStrings {
 // Default Afrikaans strings
 export const strings: IStrings = {
   // App Title and Navigation
-  appTitle: "Wortel 🥕",
+  appTitle: "Woordel 🌶️",
   viewStatistics: "📊",
   dismissNotification: "×",
   retry: "Probeer weer",
@@ -112,10 +112,10 @@ export const strings: IStrings = {
     `Gebruik ingebedde woordlys met ${count} woorde (lêerlaai het gefaal)`,
   
   // Game Over Messages
-  dailyWortelComplete: "Daaglikse Wortel Voltooi!",
+  dailyWordelComplete: "Daaglikse Woordel Voltooi!",
   congratulations: "🎉 Geluk!",
   solvedInAttempts: (attempts: number) => 
-    `Jy het vandag se Wortel in ${attempts} poging${attempts !== 1 ? 's' : ''} opgelos!`,
+    `Jy het vandag se Woordel in ${attempts} poging${attempts !== 1 ? 's' : ''} opgelos!`,
   betterLuckTomorrow: "Probeer môre weer!",
   youllGetNextOne: "Jy sal die volgende een kry!",
   todaysWord: "Vandag se woord:",
@@ -134,7 +134,7 @@ export const strings: IStrings = {
   recentGames: "Onlangse Speletjies",
   lastSevenDays: "Laaste 7 Dae",
   noGamesPlayed: "Nog geen speletjies gespeel nie!",
-  completeFirstGame: "Voltooi jou eerste daaglikse Wortel om statistieke te sien.",
+  completeFirstGame: "Voltooi jou eerste daaglikse Woordel om statistieke te sien.",
   closeStatistics: "Statistieke",
   
   // Keyboard

@@ -38,7 +38,7 @@ describe('App Component - Date Change Monitoring', () => {
     render(<App />)
     
     await waitFor(() => {
-      expect(screen.getByText('Wortel 🥕')).toBeInTheDocument()
+      expect(screen.getByText('Woordel 🌶️')).toBeInTheDocument()
     }, { timeout: 3000 })
   })
 
@@ -46,7 +46,7 @@ describe('App Component - Date Change Monitoring', () => {
     render(<App />)
     
     await waitFor(() => {
-      expect(screen.getByText('Wortel 🥕')).toBeInTheDocument()
+      expect(screen.getByText('Woordel 🌶️')).toBeInTheDocument()
     }, { timeout: 3000 })
     
     const notification = screen.queryByText(/New daily word available/)
@@ -62,7 +62,7 @@ describe('App Component - Date Change Monitoring', () => {
     render(<App />)
     
     await waitFor(() => {
-      expect(screen.getByText('Wortel 🥕')).toBeInTheDocument()
+      expect(screen.getByText('Woordel 🌶️')).toBeInTheDocument()
     }, { timeout: 3000 })
 
     // Give some time for useEffect to run
