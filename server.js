@@ -8,9 +8,20 @@ const { randomUUID } = require('crypto');
 const app = express();
 const port = process.env.PORT || 3000;
 
+// Add request logging for debugging
+app.use((req, res, next) => {
+  console.log(`${new Date().toISOString()} - ${req.method} ${req.url}`);
+  next();
+});
+
 // Middleware
 app.use(express.json());
-app.use(express.static(join(__dirname, 'build')));
+
+// Serve static files from build directory
+app.use(express.static(join(__dirname, 'build'), {
+  maxAge: '1d',
+  etag: false
+}));
 
 // Database connection
 let connection = null;
@@ -94,6 +105,15 @@ function twoWordMnemonic(inputString) {
   
   return `${adjective}${noun}`;
 }
+
+// Health check endpoint
+app.get('/api/health', (req, res) => {
+  res.json({ 
+    status: 'ok', 
+    timestamp: new Date().toISOString(),
+    environment: process.env.NODE_ENV || 'development'
+  });
+});
 
 // API Routes
 app.post('/api/user/create', async (req, res) => {
@@ -194,7 +214,12 @@ app.get('/api/user/:userId/history', async (req, res) => {
 
 // Serve React app for all other routes
 app.get('*', (req, res) => {
-  res.sendFile(join(__dirname, 'build/index.html'));
+  try {
+    res.sendFile(join(__dirname, 'build/index.html'));
+  } catch (error) {
+    console.error('Error serving index.html:', error);
+    res.status(500).send('Server Error');
+  }
 });
 
 app.listen(port, () => {
