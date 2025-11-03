@@ -1,9 +1,4 @@
-# Woorde - Afrikaans Wordle Game
-
-A polished, feature-rich Wordle clone built with React and TypeScript, featuring Afrikaans as the primary language with comprehensive game mechanics, animations, and daily word challenges.
-
-| ![Game Screenshot A](https://raw.githubusercontent.com/jlumbroso/wordle-react-clone/master/public/screenshot-wordle-v1-a.png) | ![Game Screenshot B](https://raw.githubusercontent.com/jlumbroso/wordle-react-clone/master/public/screenshot-wordle-v1-b.png) |
-| :--------------------------------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------------------: |
+# Woordel - Afrikaans Wordle Game
 
 ## 🎮 Features
 
@@ -37,27 +32,6 @@ A polished, feature-rich Wordle clone built with React and TypeScript, featuring
 ### Prerequisites
 - Node.js (version 16 or higher)
 - npm or yarn package manager
-
-### Installation
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/jlumbroso/wordle-react-clone.git
-   cd wordle-react-clone
-   ```
-
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
-
-3. **Start the development server**
-   ```bash
-   npm start
-   ```
-
-4. **Open your browser**
-   Navigate to `http://localhost:3000` to play the game
 
 ### Building for Production
 
