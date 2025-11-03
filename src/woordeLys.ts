@@ -10,7 +10,6 @@ staan
 water
 begin
 teken
-mense
 klein
 groot
 hulle
@@ -29,7 +28,6 @@ reeks
 bring
 veral
 ooste
-regte
 bevat
 grens
 selde
@@ -37,10 +35,8 @@ praat
 sterk
 staat
 wewer
-rotse
 groei
 groen
-magte
 broei
 plaas
 volle
@@ -90,12 +86,10 @@ getal
 beeld
 oneer
 gesit
-riete
 gelas
 arend
 heers
 gewek
-nette
 afgee
 gebed
 besem
@@ -104,9 +98,7 @@ etter
 geheg
 genot
 gesak
-neste
 einde
-stene
 bedel
 betas
 ester
@@ -116,7 +108,6 @@ gesag
 bedek
 enige
 afvee
-kenne
 gerig
 gevat
 gewas
@@ -171,10 +162,7 @@ gelig
 gelos
 gepla
 lelie
-neute
-penne
 seker
-snare
 speen
 vrees
 sweet
@@ -186,7 +174,6 @@ gedig
 gerus
 gewag
 jeens
-sedes
 sekte
 sesde
 skeel
@@ -210,18 +197,15 @@ engel
 boeie
 klere
 weste
-wiele
 besig
 wreek
 anker
 bedag
 breed
-diewe
 gebid
 gejag
 gesny
 gewig
-hoere
 nader
 leeus
 leuen
@@ -248,12 +232,10 @@ beval
 boete
 ewige
 geglo
-deure
 diepe
 gerug
 greep
 kners
-latte
 lelik
 nagte
 saans
@@ -310,11 +292,9 @@ insak
 sagte
 stert
 swaer
-sware
 sweep
 tiran
 vinne
-vrate
 adder
 angel
 besny
@@ -331,7 +311,6 @@ steil
 sweef
 swewe
 alles
-tuine
 vlies
 aards
 akker
@@ -339,7 +318,6 @@ braai
 gehou
 gedug
 gevou
-klewe
 nawel
 opeis
 skiet
@@ -353,7 +331,6 @@ darem
 fraai
 gehul
 inrig
-kades
 kamer
 kniel
 nadat
@@ -375,9 +352,7 @@ orige
 samel
 wange
 ydele
-dinge
 baken
-blare
 draad
 elfde
 euwel
@@ -406,7 +381,6 @@ boaan
 dikte
 draak
 dreig
-dwase
 gebuk
 gekyk
 grawe
@@ -426,8 +400,6 @@ hamer
 inval
 kraag
 kwaai
-peule
-plate
 prent
 rower
 skaal
@@ -439,8 +411,6 @@ steur
 stoel
 strek
 valse
-visse
-wagte
 afsak
 amper
 dreun
@@ -448,14 +418,11 @@ graag
 inlig
 koste
 krenk
-kruie
-motte
 oplet
 optel
 plein
 slaag
 somer
-togte
 wapen
 bedug
 behou
@@ -498,7 +465,6 @@ plaat
 potte
 toorn
 troon
-spore
 sterf
 vraag
 afdak
@@ -509,11 +475,9 @@ milde
 slaap
 poste
 skeur
-skure
 terug
 stand
 stank
-wille
 vermy
 vloei
 bekyk
@@ -601,7 +565,6 @@ trots
 vuile
 glans
 hewig
-houte
 langs
 selfs
 pasga
@@ -735,7 +698,6 @@ spook
 afgly
 afkyk
 bruid
-joods
 jubel
 omkap
 skuim
@@ -779,7 +741,6 @@ state
 sowat
 titel
 natal
-karoo
 rugby
 meter
 gelys
@@ -788,7 +749,6 @@ skole
 nobel
 roman
 stoep
-april
 fyner
 prins
 pryse
@@ -814,7 +774,6 @@ benet
 besie
 eties
 gesel
-genii
 gerem
 eeuse
 eners
@@ -851,7 +810,6 @@ gevel
 gewed
 meeue
 oreer
-reise
 serie
 arena
 bewer
@@ -871,10 +829,7 @@ gekas
 gemat
 geoor
 geril
-laaie
 opeen
-seise
-serre
 deens
 etser
 gegas
@@ -882,12 +837,7 @@ gelit
 gerot
 idees
 inent
-kaaie
-liere
 patee
-reste
-sense
-snese
 stere
 tette
 verge
@@ -955,9 +905,6 @@ leser
 mamee
 miete
 nemer
-nenta
-sesse
-skeie
 soete
 steeg
 tiers
@@ -1029,7 +976,6 @@ agate
 assen
 aster
 deken
-ekses
 enkel
 gelui
 gemik
@@ -1168,7 +1114,6 @@ nosie
 onnet
 rebel
 repel
-sanna
 skeep
 speek
 sweem
@@ -1195,7 +1140,6 @@ gemok
 gewip
 indra
 inhel
-katte
 leuse
 mater
 metra
@@ -1205,7 +1149,6 @@ nones
 operd
 orale
 orent
-penna
 puree
 rekas
 riepa
@@ -1243,7 +1186,6 @@ matte
 nerts
 netto
 norse
-ralle
 skewe
 slaai
 snoer
@@ -1356,7 +1298,6 @@ kiste
 kitse
 knoei
 lager
-lisse
 maler
 manke
 nadra
@@ -1395,7 +1336,6 @@ beuls
 boers
 disse
 emirs
-fatte
 felle
 frase
 gekug
@@ -1768,7 +1708,6 @@ priem
 proes
 rykie
 salon
-souse
 swenk
 tapir
 tersy
