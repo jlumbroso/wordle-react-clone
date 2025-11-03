@@ -23,6 +23,9 @@ import Board from "./components/Board"
 import Keyboard from "./components/Keyboard"
 import GameOver from "./components/GameOver"
 import Statistics from "./components/Statistics"
+import Fireworks from "./components/Fireworks"
+import CongratulationsToast from "./components/CongratulationsToast"
+import { getRandomCongratulationMessage } from "./congratulationsMessages"
 import strings from "./strings"
 
 export interface IWordleGameContext {
@@ -89,6 +92,11 @@ function App() {
     message: string
   }>({ show: false, message: "" })
   const [vibratingRow, setVibratingRow] = useState<number | null>(null)
+  
+  // Celebration state
+  const [showFireworks, setShowFireworks] = useState(false)
+  const [congratulationsMessage, setCongratulationsMessage] = useState("")
+  const [showCongratulations, setShowCongratulations] = useState(false)
   
   // Refs to store timeout IDs for cleanup
   const vibrationTimeoutRef = useRef<NodeJS.Timeout | null>(null)
@@ -171,6 +179,25 @@ function App() {
             gameOver: existingGameState.gameOver, 
             guessedWord: existingGameState.won 
           })
+          
+          // If the game was already won, replay the celebration
+          if (existingGameState.gameOver && existingGameState.won) {
+            const congratsMessage = getRandomCongratulationMessage(existingGameState.attempts)
+            setCongratulationsMessage(congratsMessage)
+            
+            // Start celebration after a short delay to let the UI settle
+            setTimeout(() => {
+              // Only start if not already showing (prevent double celebrations)
+              if (!showFireworks && !showCongratulations) {
+                setShowFireworks(true)
+                
+                // Show congratulations toast after fireworks start
+                setTimeout(() => {
+                  setShowCongratulations(true)
+                }, 1000)
+              }
+            }, 500)
+          }
         }
         
         // Start monitoring for date changes to reset game
@@ -197,6 +224,7 @@ function App() {
         stopDailyWordMonitoring(monitoringId)
       }
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   // Add visibility change listener to check for date changes when user returns
@@ -279,6 +307,11 @@ function App() {
       setLetterStatus(newGameState.letterStatus)
       setGameOver({ gameOver: newGameState.gameOver, guessedWord: newGameState.won })
       
+      // Reset celebration state
+      setShowFireworks(false)
+      setShowCongratulations(false)
+      setCongratulationsMessage("")
+      
       // Game reset for new daily word
       
       // Auto-hide notification after 5 seconds
@@ -312,6 +345,16 @@ function App() {
     setWordBankNotification(prev => ({ ...prev, show: false }))
   }
 
+  // Handle fireworks completion
+  const handleFireworksComplete = () => {
+    setShowFireworks(false)
+  }
+
+  // Handle congratulations toast completion
+  const handleCongratulationsComplete = () => {
+    setShowCongratulations(false)
+  }
+
   // Retry loading word bank
   const retryWordBankLoad = async () => {
     setWordBankNotification(prev => ({ ...prev, show: false }))
@@ -331,6 +374,11 @@ function App() {
       setCurrAttempt({ attempt: newGameState.currentAttempt, letterPos: newGameState.letterPos })
       setLetterStatus(newGameState.letterStatus)
       setGameOver({ gameOver: newGameState.gameOver, guessedWord: newGameState.won })
+      
+      // Reset celebration state
+      setShowFireworks(false)
+      setShowCongratulations(false)
+      setCongratulationsMessage("")
       
       // Success - no notification needed
       
@@ -463,11 +511,33 @@ function App() {
           gameOver: true,
           guessedWord: true,
         })
+        
+        // Trigger celebration animations and messages
+        const congratsMessage = getRandomCongratulationMessage(nextAttemptCount)
+        setCongratulationsMessage(congratsMessage)
+        
+        // Start fireworks immediately
+        setShowFireworks(true)
+        
+        // Show congratulations toast after a short delay
+        setTimeout(() => {
+          setShowCongratulations(true)
+        }, 1000)
+        
       } else if (nextAttemptCount === 6) {
         setGameOver({
           gameOver: true,
           guessedWord: false,
         })
+        
+        // Show failure message
+        const failureMessage = getRandomCongratulationMessage(0) // 0 for failed
+        setCongratulationsMessage(failureMessage)
+        
+        // Show failure toast after a short delay
+        setTimeout(() => {
+          setShowCongratulations(true)
+        }, 1000)
       }
 
       // Save game state to localStorage and record statistics
@@ -610,6 +680,19 @@ function App() {
       <Statistics 
         isVisible={showStatistics}
         onClose={handleCloseStatistics}
+      />
+      
+      {/* Fireworks Animation */}
+      <Fireworks 
+        isActive={showFireworks}
+        onComplete={handleFireworksComplete}
+      />
+      
+      {/* Congratulations Toast */}
+      <CongratulationsToast 
+        message={congratulationsMessage}
+        isVisible={showCongratulations}
+        onComplete={handleCongratulationsComplete}
       />
     </div>
   )
