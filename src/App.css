@@ -30,7 +30,7 @@ body {
   text-align: center;
   background-color: #121212;
   width: 100%;
-  min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   color: white;
@@ -90,11 +90,12 @@ nav h1 {
   flex: 1;
   display: flex;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: space-between;
   flex-direction: column;
-  padding: 1rem 1rem 2rem 1rem;
-  gap: 1rem;
+  padding: 1rem;
   width: 100%;
+  min-height: 0;
+  margin-bottom: 8rem;
 }
 
 .board {
@@ -146,11 +147,12 @@ nav h1 {
   width: 100%;
   max-width: 500px;
   height: auto;
-  margin: auto 0 3rem 0;
+  margin: 0;
+  padding: 0.5rem 5px;
   box-sizing: border-box;
   overflow: hidden;
-  padding: 0 5px;
   background-color: #121212;
+  flex-shrink: 0;
 }
 
 .line1 {
@@ -289,25 +291,25 @@ nav h1 {
   }
 
   .game {
-    padding: 0.5rem 0.5rem 0 0.5rem;
-    gap: 0.5rem;
+    padding: 0.5rem;
+    margin-bottom: 7rem;
   }
 
   .board {
     padding: 15px;
     gap: 8px;
   }
-  
+
   .row {
     gap: 8px;
   }
-  
+
   .letter-container {
     width: 65px;
     height: 65px;
     font-size: 35px;
   }
-  
+
   .letter {
     width: 65px;
     height: 65px;
@@ -317,8 +319,7 @@ nav h1 {
   .keyboard {
     width: 100%;
     max-width: 100%;
-    margin-bottom: 2.5rem;
-    padding: 0 2px;
+    padding: 0.25rem 2px;
   }
 
   .key {
@@ -345,25 +346,25 @@ nav h1 {
   }
 
   .game {
-    padding: 0.25rem 0.25rem 0 0.25rem;
-    gap: 0.25rem;
+    padding: 0.25rem;
+    margin-bottom: 6rem;
   }
 
   .board {
     padding: 12px;
     gap: 6px;
   }
-  
+
   .row {
     gap: 6px;
   }
-  
+
   .letter-container {
     width: 55px;
     height: 55px;
     font-size: 30px;
   }
-  
+
   .letter {
     width: 55px;
     height: 55px;
@@ -373,8 +374,7 @@ nav h1 {
   .keyboard {
     width: 100%;
     max-width: 100%;
-    margin-bottom: 2rem;
-    padding: 0 1px;
+    padding: 0.2rem 1px;
   }
 
   .key {
@@ -395,25 +395,25 @@ nav h1 {
   }
 
   .game {
-    padding: 0.25rem 0.25rem 0 0.25rem;
-    gap: 0.25rem;
+    padding: 0.25rem;
+    margin-bottom: 5rem;
   }
-  
+
   .board {
     padding: 12px;
     gap: 6px;
   }
-  
+
   .row {
     gap: 6px;
   }
-  
+
   .letter-container {
     width: 60px;
     height: 60px;
     font-size: 32px;
   }
-  
+
   .letter {
     width: 60px;
     height: 60px;
@@ -423,8 +423,7 @@ nav h1 {
   .keyboard {
     width: 100%;
     max-width: 100%;
-    margin-bottom: 1.5rem;
-    padding: 0 1px;
+    padding: 0.15rem 1px;
   }
 
   .key {
@@ -444,25 +443,25 @@ nav h1 {
   }
 
   .game {
-    padding: 0.1rem 0.1rem 0 0.1rem;
-    gap: 0.1rem;
+    padding: 0.1rem;
+    margin-bottom: 4rem;
   }
 
   .board {
     padding: 8px;
     gap: 4px;
   }
-  
+
   .row {
     gap: 4px;
   }
-  
+
   .letter-container {
     width: 48px;
     height: 48px;
     font-size: 26px;
   }
-  
+
   .letter {
     width: 48px;
     height: 48px;
@@ -472,8 +471,7 @@ nav h1 {
   .keyboard {
     width: 100%;
     max-width: 100%;
-    margin-bottom: 1rem;
-    padding: 0 1px;
+    padding: 0.1rem 1px;
   }
 
   .key {
@@ -481,7 +479,9 @@ nav h1 {
     margin: 1px;
     font-size: 0.9em;
   }
-}/* Inval
+}
+
+/* Inval
 id Word Toast */
 .invalid-word-toast {
   position: fixed;
@@ -506,6 +506,7 @@ id Word Toast */
     opacity: 0;
     transform: translate(-50%, -50%) scale(0.8);
   }
+
   to {
     opacity: 1;
     transform: translate(-50%, -50%) scale(1);
@@ -518,9 +519,26 @@ id Word Toast */
 }
 
 @keyframes vibrate {
-  0%, 100% { transform: translateX(0); }
-  10%, 30%, 50%, 70%, 90% { transform: translateX(-8px); }
-  20%, 40%, 60%, 80% { transform: translateX(8px); }
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  10%,
+  30%,
+  50%,
+  70%,
+  90% {
+    transform: translateX(-8px);
+  }
+
+  20%,
+  40%,
+  60%,
+  80% {
+    transform: translateX(8px);
+  }
 }
 
 /* Pulse Animation for Letter Entry */
@@ -532,9 +550,11 @@ id Word Toast */
   0% {
     transform: scale(1);
   }
+
   50% {
     transform: scale(1.1);
   }
+
   100% {
     transform: scale(1);
   }
@@ -546,9 +566,11 @@ id Word Toast */
     opacity: 0;
     transform: translate(-50%, -50%) scale(0.5) rotate(-10deg);
   }
+
   50% {
     transform: translate(-50%, -50%) scale(1.1) rotate(5deg);
   }
+
   100% {
     opacity: 1;
     transform: translate(-50%, -50%) scale(1) rotate(0deg);
@@ -798,32 +820,34 @@ id Word Toast */
     margin: 10px;
     max-height: 95vh;
   }
-  
+
   .stats-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 12px;
   }
-  
+
   .stat-number {
     font-size: 1.6em;
   }
-  
+
   .stat-label {
     font-size: 0.8em;
   }
-  
+
   .statistics-header {
     padding: 16px 20px 12px;
   }
-  
+
   .statistics-content {
     padding: 16px 20px 20px;
   }
-  
+
   .recent-games {
     justify-content: center;
   }
-}/*
+}
+
+/*
  Notification Banner Styles */
 .notification-banner {
   position: fixed;
@@ -889,6 +913,7 @@ id Word Toast */
     transform: translateY(-100%);
     opacity: 0;
   }
+
   to {
     transform: translateY(0);
     opacity: 1;
@@ -938,18 +963,18 @@ id Word Toast */
     padding: 8px 12px;
     font-size: 14px;
   }
-  
+
   .notification-message {
     font-size: 14px;
   }
-  
+
   .notification-dismiss {
     font-size: 20px;
     width: 24px;
     height: 24px;
     margin-left: 10px;
   }
-  
+
   .notification-retry {
     padding: 4px 8px;
     font-size: 12px;
@@ -961,23 +986,25 @@ id Word Toast */
     padding: 6px 8px;
     font-size: 12px;
   }
-  
+
   .notification-message {
     font-size: 12px;
   }
-  
+
   .notification-dismiss {
     font-size: 18px;
     width: 20px;
     height: 20px;
     margin-left: 8px;
   }
-  
+
   .notification-retry {
     padding: 3px 6px;
     font-size: 11px;
   }
-}/* 
+}
+
+/* 
 GameOver Component Styles */
 .gameOver {
   display: flex;
@@ -1108,10 +1135,25 @@ GameOver Component Styles */
 }
 
 @keyframes fadeInOut {
-  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
-  15% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-  85% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-  100% { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+
+  15% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  85% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
 }
 
 .daily-game-info {
@@ -1141,32 +1183,32 @@ GameOver Component Styles */
   .gameOver {
     padding: 0.5em 1em 4em 1em;
   }
-  
+
   .game-completion-header h2 {
     font-size: 1.3em;
   }
-  
+
   .game-actions {
     flex-direction: column;
     gap: 0.8em;
   }
-  
+
   .share-button,
   .stats-button {
     width: 100%;
     max-width: 200px;
     padding: 12px 16px;
   }
-  
+
   .success-message,
   .failure-message {
     font-size: 1.1em;
   }
-  
+
   .correct-word-display h1 {
     font-size: 1em;
   }
-  
+
   .word-highlight {
     font-size: 0.95em;
   }
