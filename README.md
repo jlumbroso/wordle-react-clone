@@ -285,7 +285,8 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ### Technical Implementation
 - **MariaDB Backend**: Robust database service on Upsun platform
-- **Express.js API**: RESTful endpoints for user and game data
+- **Express.js API**: RESTful endpoints for user and game data (server-side only)
+- **Client-Server Architecture**: Clean separation between React frontend and Node.js backend
 - **Automatic Database Setup**: SQL schema deployed via Upsun hooks
 - **Error Handling**: Graceful fallbacks when database is unavailable
 

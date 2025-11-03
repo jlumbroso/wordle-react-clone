@@ -28,6 +28,12 @@ class ApiService {
       },
     })
 
+    // Check if we got HTML instead of JSON (likely 404)
+    const contentType = response.headers.get('content-type')
+    if (!contentType || !contentType.includes('application/json')) {
+      throw new Error('API server not available')
+    }
+
     const result = await response.json()
     
     if (!result.success) {
@@ -40,6 +46,13 @@ class ApiService {
   async getUser(userId: string): Promise<User | null> {
     try {
       const response = await fetch(`${this.baseUrl}/user/${userId}`)
+      
+      // Check if we got HTML instead of JSON (likely 404)
+      const contentType = response.headers.get('content-type')
+      if (!contentType || !contentType.includes('application/json')) {
+        throw new Error('API server not available')
+      }
+      
       const result = await response.json()
       
       if (!result.success) {
@@ -69,6 +82,12 @@ class ApiService {
         attemptWords: submission.attemptWords,
       }),
     })
+
+    // Check if we got HTML instead of JSON (likely 404)
+    const contentType = response.headers.get('content-type')
+    if (!contentType || !contentType.includes('application/json')) {
+      throw new Error('API server not available')
+    }
 
     const result = await response.json()
     

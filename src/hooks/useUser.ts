@@ -10,7 +10,7 @@ export function useUser() {
 
   useEffect(() => {
     initializeUser()
-  }, [])
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   const initializeUser = async () => {
     try {
@@ -35,9 +35,43 @@ export function useUser() {
       setUser(currentUser)
     } catch (err) {
       console.error('Failed to initialize user:', err)
-      setError(err instanceof Error ? err.message : 'Failed to initialize user')
+      
+      // Fallback: create a local-only user for development
+      const fallbackUserId = localStorage.getItem(USER_ID_KEY) || generateFallbackUserId()
+      localStorage.setItem(USER_ID_KEY, fallbackUserId)
+      
+      // Generate a simple mnemonic for development
+      const fallbackMnemonic = await generateFallbackMnemonic(fallbackUserId)
+      
+      setUser({
+        id: fallbackUserId,
+        mnemonic: fallbackMnemonic,
+        created_at: new Date().toISOString()
+      })
+      
+      setError('Running in offline mode - game data will not be saved to database')
     } finally {
       setLoading(false)
+    }
+  }
+
+  const generateFallbackUserId = (): string => {
+    return 'local-' + Math.random().toString(36).substr(2, 9) + '-' + Date.now().toString(36)
+  }
+
+  const generateFallbackMnemonic = async (userId: string): Promise<string> => {
+    try {
+      // Try to use the mnemonic generator if available
+      const { twoWordMnemonic } = await import('../utils/mnemonicGenerator')
+      return await twoWordMnemonic(userId)
+    } catch {
+      // Simple fallback if mnemonic generator fails
+      const adjectives = ['Happy', 'Clever', 'Swift', 'Bright', 'Kind']
+      const nouns = ['Cat', 'Dog', 'Bird', 'Fish', 'Tree']
+      const hash = userId.split('').reduce((a, b) => { a = ((a << 5) - a) + b.charCodeAt(0); return a & a }, 0)
+      const adjIndex = Math.abs(hash) % adjectives.length
+      const nounIndex = Math.abs(Math.floor(hash / adjectives.length)) % nouns.length
+      return adjectives[adjIndex] + nouns[nounIndex]
     }
   }
 
@@ -61,6 +95,18 @@ export function useUser() {
       return submissionId
     } catch (err) {
       console.error('Failed to submit game result:', err)
+      
+      // In development/offline mode, just log the game data
+      if (user.id.startsWith('local-')) {
+        console.log('Game completed (offline mode):', {
+          userId: user.id,
+          wordSubmitted,
+          attemptsCount,
+          attemptWords
+        })
+        return -1 // Return fake submission ID
+      }
+      
       throw err
     }
   }
